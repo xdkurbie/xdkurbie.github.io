@@ -1,10 +1,21 @@
 {
-  "generated_at": "2026-11-30T17:39:56Z",
+  "generated_at": "2026-12-02T00:38:00Z",
   "commit": {
-    "sha": "61252a1d841465f6888ae1deadb182163f610091",
-    "html_url": "https://github.com/xdkurbie/xdkurbie.github.io/commit/61252a1d841465f6888ae1deadb182163f610091"
+    "sha": "b1388564860ba1f755b531c16561db1d1987fcaf",
+    "html_url": "https://github.com/xdkurbie/xdkurbie.github.io/commit/b1388564860ba1f755b531c16561db1d1987fcaf"
   },
   "repos": [
+    {
+      "name": "topologi-studio",
+      "private": false,
+      "fork": false,
+      "archived": false,
+      "description": "Mac-app for å tegne nettverkstopologiskisser (Tauri + Rust)",
+      "html_url": "https://github.com/xdkurbie/topologi-studio",
+      "homepage": "",
+      "language": "TypeScript",
+      "pushed_at": "2026-12-01T23:30:17Z"
+    },
     {
       "name": "xdkurbie.github.io",
       "private": false,
@@ -14,7 +25,7 @@
       "html_url": "https://github.com/xdkurbie/xdkurbie.github.io",
       "homepage": "",
       "language": "HTML",
-      "pushed_at": "2026-11-29T14:41:50Z"
+      "pushed_at": "2026-11-30T17:39:57Z"
     },
     {
       "name": "xdkurbie-3d",
@@ -70,17 +81,6 @@
       "homepage": "",
       "language": "JavaScript",
       "pushed_at": "2026-10-31T07:30:37Z"
-    },
-    {
-      "name": "topologi-studio",
-      "private": false,
-      "fork": false,
-      "archived": false,
-      "description": "Mac-app for å tegne nettverkstopologiskisser (Tauri + Rust)",
-      "html_url": "https://github.com/xdkurbie/topologi-studio",
-      "homepage": "",
-      "language": "TypeScript",
-      "pushed_at": "2026-10-22T12:08:28Z"
     },
     {
       "name": "dune-overlay",
