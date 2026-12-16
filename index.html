@@ -1,768 +1,425 @@
 <!DOCTYPE html>
-<html lang="nb" data-theme="dark" data-motion="off" data-palette="signal">
+<html lang="nb">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lars (xdkurbie) – Vg3 Datateknologi i Østfold</title>
 <meta name="description" content="Portefølje for Lars (xdkurbie), Vg3 Datateknologi-elev i Østfold. Nettverk, Rust og CS2: Topologi Studio, CS2 Clips, CS2 Settings og TinkerLARS.">
 <meta name="author" content="Lars">
-<meta name="robots" content="index, follow">
-<meta name="color-scheme" content="dark light">
-<link rel="canonical" href="https://xdkurbie.github.io/">
-<link rel="alternate" hreflang="nb" href="https://xdkurbie.github.io/">
-<link rel="alternate" hreflang="en" href="https://xdkurbie.github.io/en/">
-<link rel="alternate" hreflang="x-default" href="https://xdkurbie.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="nb_NO">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:site_name" content="xdkurbie">
-<meta property="og:title" content="Lars (xdkurbie) – Vg3 Datateknologi i Østfold">
-<meta property="og:description" content="Portefølje for Lars. Topologi Studio, CS2 Clips, CS2 Settings, TinkerLARS og andre prosjekter.">
-<meta property="og:url" content="https://xdkurbie.github.io/">
-<meta property="og:image" content="https://xdkurbie.github.io/img/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="xdkurbie, Lars, Vg3 Datateknologi i Østfold">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lars (xdkurbie) – Vg3 Datateknologi i Østfold">
-<meta name="twitter:description" content="Portefølje for Lars. Topologi Studio, CS2 Clips, CS2 Settings, TinkerLARS og andre prosjekter.">
-<meta name="twitter:image" content="https://xdkurbie.github.io/img/og.png">
 <meta name="theme-color" content="#07090a">
+<link rel="canonical" href="https://xdkurbie.github.io/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/img/icon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/img/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css">
-<script>
-(function () {
-  try {
-    var path = location.pathname.replace(/\/index\.html$/, "/");
-    if (path.length > 1 && path.charAt(path.length - 1) === "/") path = path.slice(0, -1);
-    var onEn = path === "/en";
-    var q = new URLSearchParams(location.search).get("lang") || "";
-    if (q === "en" || q === "nb") localStorage.setItem("lang", q);
-    var savedLang = localStorage.getItem("lang") || "";
-    var hash = location.hash || "";
-    if (!onEn && (path === "/" || path === "") && q !== "nb" && (q === "en" || savedLang === "en")) {
-      location.replace("/en/" + hash);
-      return;
-    }
-    if (onEn && q === "nb") {
-      location.replace("/" + hash);
-      return;
-    }
-  } catch (e) {}
-  try {
-    var saved = localStorage.getItem("theme");
-    var theme = saved === "light" || saved === "dark"
-      ? saved
-      : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-    document.documentElement.setAttribute("data-theme", theme);
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "light" ? "#f4f5ef" : "#07090a");
-    var motionSaved = localStorage.getItem("motion");
-    var motion = motionSaved === "on" || motionSaved === "off"
-      ? motionSaved
-      : (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on");
-    document.documentElement.setAttribute("data-motion", motion);
-    document.documentElement.setAttribute("data-bg", "clips");
-    var darkBg = {
-      signal: "#07090a", aurora: "#090712", kobber: "#110c09",
-      dracula: "#282a36", nord: "#2e3440", catppuccin: "#1e1e2e",
-      tokyonight: "#1a1b26", gruvbox: "#282828", "rose-pine": "#191724",
-      solarized: "#002b36", "one-dark": "#282c34", synthwave: "#262335",
-      monokai: "#272822", everforest: "#2d353b", cyberpunk: "#0b0614"
-    };
-    var lightBg = { signal: "#f4f5ef", aurora: "#f7f3fb", kobber: "#fbf6f1" };
-    var palette = localStorage.getItem("palette");
-    if (darkBg[palette]) document.documentElement.setAttribute("data-palette", palette);
-    var chosen = document.documentElement.getAttribute("data-palette") || "signal";
-    var lightOnly = chosen === "signal" || chosen === "aurora" || chosen === "kobber";
-    if (meta) meta.setAttribute("content", (theme === "light" && lightOnly) ? lightBg[chosen] : (darkBg[chosen] || darkBg.signal));
-  } catch (e) {}
-})();
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://xdkurbie.github.io/#lars",
-      "name": "Lars",
-      "alternateName": ["xdkurbie", "rasu420"],
-      "url": "https://xdkurbie.github.io/",
-      "image": "https://xdkurbie.github.io/img/avatar.png",
-      "email": "xkurbie@gmail.com",
-      "homeLocation": { "@type": "Place", "name": "Østfold, Norge" },
-      "description": "Elev på Vg3 Datateknologi i Østfold.",
-      "knowsAbout": ["Rust", "TypeScript", "nettverk", "UniFi", "VLAN", "KiCad", "Counter-Strike 2"],
-      "sameAs": [
-        "https://github.com/xdkurbie",
-        "https://steamcommunity.com/id/rasu420"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://xdkurbie.github.io/#site",
-      "url": "https://xdkurbie.github.io/",
-      "name": "xdkurbie",
-      "inLanguage": "nb",
-      "author": { "@id": "https://xdkurbie.github.io/#lars" }
-    }
-  ]
-}
-</script>
-<script src="/script.js" defer></script>
+<link rel="preload" href="/assets/demos-v2/1-chrome-node.poster.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="/improved.css">
+<link rel="stylesheet" href="/liquid.css">
 </head>
 <body id="topp">
-<div class="clip-bg" aria-hidden="true">
-  <div class="clip-slot is-show" data-slot="0">
-    <picture>
-      <source type="image/avif" srcset="/assets/demos-v2/1-chrome-node.poster.avif">
-      <img class="clip-poster" alt="" width="2560" height="1440" src="/assets/demos-v2/1-chrome-node.poster.webp" srcset="/assets/demos-v2/1-chrome-node.poster-640.webp 640w, /assets/demos-v2/1-chrome-node.poster.webp 2560w" sizes="100vw" decoding="async">
-    </picture>
-    <video muted playsinline loop preload="none"></video>
-  </div>
-  <div class="clip-slot" data-slot="1">
-    <img class="clip-poster" alt="" width="2560" height="1440" decoding="async">
-    <video muted playsinline loop preload="none"></video>
-  </div>
+<div class="lg-bg" aria-hidden="true">
+  <div class="lg-img"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div>
+  <div class="lg-grid"></div>
 </div>
-<div class="clip-vignette" aria-hidden="true"></div>
+<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+  <filter id="lg-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise"/>
+    <feGaussianBlur in="noise" stdDeviation="2" result="soft"/>
+    <feDisplacementMap in="SourceGraphic" in2="soft" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs></svg>
 <a class="skip" href="#innhold">Hopp til innhold</a>
-<div class="hud-progress" aria-hidden="true"><i></i></div>
-  <nav class="chapter-nav" aria-label="Kapitler">
-    <a href="#hero" aria-current="true"><span class="ch-num">01</span><span class="ch-name">Krom</span></a>
-    <a href="#ferdigheter"><span class="ch-num">02</span><span class="ch-name">Krystall</span></a>
-    <a href="#prosjekter"><span class="ch-num">03</span><span class="ch-name">Prosjekter</span></a>
-    <a href="#om-meg"><span class="ch-num">04</span><span class="ch-name">Om meg</span></a>
-    <a href="#na"><span class="ch-num">05</span><span class="ch-name">Nå</span></a>
-    <a href="#kontakt"><span class="ch-num">06</span><span class="ch-name">Kontakt</span></a>
-  </nav>
-<header class="nav">
-  <a class="logo" href="#topp">xdkurbie<span>.</span></a>
-  <nav class="nav-links" aria-label="Hovedmeny">
-    <a href="#prosjekter">Prosjekter</a>
-    <a href="#om-meg">Om meg</a>
-    <a href="#kontakt">Kontakt</a>
-  </nav>
-  <div class="nav-controls">
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#topp">xdkurbie<span>.</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="hovedmeny" aria-label="Åpne meny">☰</button>
+    <nav class="menu" id="hovedmeny" aria-label="Hovedmeny">
+      <a href="#prosjekter">Prosjekter</a>
+      <a href="#ferdigheter">Ferdigheter</a>
+      <a href="#om-meg">Om meg</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
     <div class="langs" role="group" aria-label="Språk">
-      <a class="hud-btn" href="/" hreflang="nb" lang="nb" data-lang-set="nb" aria-current="page">NO</a>
-      <a class="hud-btn" href="/en/" hreflang="en" lang="en" data-lang-set="en">EN</a>
+      <a href="/" lang="nb" aria-current="page">NO</a>
+      <a href="/en/" lang="en">EN</a>
     </div>
-    <details class="nav-more">
-      <summary class="hud-btn">Mer<span class="sr-only"> Flere innstillinger</span></summary>
-      <div class="nav-more-panel">
-      <div class="palette-menu">
-        <p class="palette-label" id="palette-label"><span class="only-nb">Palett</span><span class="only-en">Palette</span></p>
-        <div class="palette-list" role="listbox" aria-labelledby="palette-label">
-        <button type="button" class="palette-option" role="option" data-palette-set="signal" data-label-nb="Signal" data-label-en="Signal" aria-pressed="true" aria-selected="true"><span class="swatches" aria-hidden="true"><i style="background:#07090a"></i><i style="background:#d2ff00"></i><i style="background:#5cf2ff"></i><i style="background:#f4f5ef"></i></span><span class="palette-name"><span class="only-nb">Signal</span><span class="only-en">Signal</span></span></button>
-        <button type="button" class="palette-option" role="option" data-palette-set="aurora" data-label-nb="Aurora" data-label-en="Aurora" aria-pressed="false" aria-selected="false"><span class="swatches" aria-hidden="true"><i style="background:#090712"></i><i style="background:#efc2ff"></i><i style="background:#ffc857"></i><i style="background:#f6f2fb"></i></span><span class="palette-name"><span class="only-nb">Aurora</span><span class="only-en">Aurora</span></span></button>
-        <button type="button" class="palette-option" role="option" data-palette-set="kobber" data-label-nb="Kobber" data-label-en="Copper" aria-pressed="false" aria-selected="false"><span class="swatches" aria-hidden="true"><i style="background:#110c09"></i><i style="background:#ffb197"></i><i style="background:#5dffe0"></i><i style="background:#f8f3ee"></i></span><span class="palette-name"><span class="only-nb">Kobber</span><span class="only-en">Copper</span></span></button>
-        <button type="button" class="palette-option" role="option" data-palette-set="dracula" data-label-nb="Dracula" data-label-en="Dracula" aria-pressed="false" aria-selected="false"><span class="swatches" aria-hidden="true"><i style="background:#282a36"></i><i style="background:#50fa7b"></i><i style="background:#8be9fd"></i><i style="background:#ff79c6"></i></span><span class="palette-name"><span class="only-nb">Dracula</span><span class="only-en">Dracula</span></span></button>
-        <button type="button" class="palette-option" role="option" data-palette-set="nord" data-label-nb="Nord" data-label-en="Nord" aria-pressed="false" aria-selected="false"><span class="swatches" aria-hidden="true"><i style="background:#2e3440"></i><i style="background:#a3be8c"></i><i style="background:#88c0d0"></i><i style="background:#ebcb8b"></i></span><span class="palette-name"><span class="only-nb">Nord</span><span class="only-en">Nord</span></span></button>
-        <button type="button" class="palette-option" role="option" data-palette-set="catppuccin" data-label-nb="Catppuccin Mocha" data-label-en="Catppuccin Mocha" aria-pressed="false" aria-selected="false"><span class="swatches" aria-hidden="true"><i style="background:#1e1e2e"></i><i style="background:#a6e3a1"></i><i style="background:#89dceb"></i><i style="background:#cba6f7"></i></span><span class="palette-name"><span class="only-nb">Catppuccin Mocha</span><span class="only-en">Catppuccin Mocha</span></span></button>
-        <button type="button" class="palette-option" role="option" data-palette-set="tokyonight" data-label-nb="Tokyo Night" data-label-en="Tokyo Night" aria-pressed="false" aria-selected="false"><span class="swatches" aria-hidden="true"><i style="background:#1a1b26"></i><i style="background:#9ece6a"></i><i style="background:#7dcfff"></i><i style="background:#bb9af7"></i></span><span class="palette-name"><span class="only-nb">Tokyo Night</span><span class="only-en">Tokyo Night</span></span></button>
-        <button type="button" class="palette-option" role="option" data-palette-set="gruvbox" data-label-nb="Gruvbox mørk" data-label-en="Gruvbox Dark" aria-pressed="false" aria-selected="false"><span class="swatches" aria-hidden="true"><i style="background:#282828"></i><i style="background:#b8bb26"></i><i style="background:#8ec07c"></i><i style="background:#fe8019"></i></span><span class="palette-name"><span class="only-nb">Gruvbox mørk</span><span class="only-en">Gruvbox Dark</span></span></button>
-        <button type="button" class="palette-option" role="option" data-palette-set="rose-pine" data-label-nb="Rosé Pine" data-label-en="Rosé Pine" aria-pressed="false" aria-selected="false"><span class="swatches" aria-hidden="true"><i style="background:#191724"></i><i style="background:#9ccfd8"></i><i style="background:#c4a7e7"></i><i style="background:#ebbcba"></i></span><span class="palette-name"><span class="only-nb">Rosé Pine</span><span class="only-en">Rosé Pine</span></span></button>
-        <button type="button" class="palette-option" role="option" data-palette-set="solarized" data-label-nb="Solarized mørk" data-label-en="Solarized Dark" aria-pressed="false" aria-selected="false"><span class="swatches" aria-hidden="true"><i style="background:#002b36"></i><i style="background:#859900"></i><i style="background:#2aa198"></i><i style="background:#eee8d5"></i></span><span class="palette-name"><span class="only-nb">Solarized mørk</span><span class="only-en">Solarized Dark</span></span></button>
-        <button type="button" class="palette-option" role="option" data-palette-set="one-dark" data-label-nb="One Dark" data-label-en="One Dark" aria-pressed="false" aria-selected="false"><span class="swatches" aria-hidden="true"><i style="background:#282c34"></i><i style="background:#98c379"></i><i style="background:#61afef"></i><i style="background:#c678dd"></i></span><span class="palette-name"><span class="only-nb">One Dark</span><span class="only-en">One Dark</span></span></button>
-        <button type="button" class="palette-option" role="option" data-palette-set="synthwave" data-label-nb="Synthwave '84" data-label-en="Synthwave '84" aria-pressed="false" aria-selected="false"><span class="swatches" aria-hidden="true"><i style="background:#262335"></i><i style="background:#fede5d"></i><i style="background:#36f9f6"></i><i style="background:#ff7edb"></i></span><span class="palette-name"><span class="only-nb">Synthwave '84</span><span class="only-en">Synthwave '84</span></span></button>
-        <button type="button" class="palette-option" role="option" data-palette-set="monokai" data-label-nb="Monokai" data-label-en="Monokai" aria-pressed="false" aria-selected="false"><span class="swatches" aria-hidden="true"><i style="background:#272822"></i><i style="background:#a6e22e"></i><i style="background:#66d9ef"></i><i style="background:#f92672"></i></span><span class="palette-name"><span class="only-nb">Monokai</span><span class="only-en">Monokai</span></span></button>
-        <button type="button" class="palette-option" role="option" data-palette-set="everforest" data-label-nb="Everforest" data-label-en="Everforest" aria-pressed="false" aria-selected="false"><span class="swatches" aria-hidden="true"><i style="background:#2d353b"></i><i style="background:#a7c080"></i><i style="background:#7fbbb3"></i><i style="background:#d699b6"></i></span><span class="palette-name"><span class="only-nb">Everforest</span><span class="only-en">Everforest</span></span></button>
-        <button type="button" class="palette-option" role="option" data-palette-set="cyberpunk" data-label-nb="Cyberpunk" data-label-en="Cyberpunk" aria-pressed="false" aria-selected="false"><span class="swatches" aria-hidden="true"><i style="background:#0b0614"></i><i style="background:#ff4fd8"></i><i style="background:#00f0ff"></i><i style="background:#f4f4f8"></i></span><span class="palette-name"><span class="only-nb">Cyberpunk</span><span class="only-en">Cyberpunk</span></span></button>
-        </div>
-      </div>
-    <button type="button" class="hud-btn" id="motion-toggle" aria-pressed="false">
-      <span class="when-motion-on">Bevegelse på</span>
-      <span class="when-motion-off">Bevegelse av</span>
-    </button>
-    <button type="button" class="hud-btn" id="theme-toggle">
-      <span class="when-dark">Lyst tema</span>
-      <span class="when-light">Mørkt tema</span>
-    </button>
-  
-      </div>
-    </details>
   </div>
 </header>
+
 <main id="innhold">
-  <section class="chapter" id="hero" data-chapter="0" data-side="end" aria-labelledby="hero-title">
-    <div class="chapter-pin">
-      <div class="glass-panel panel-end">
-        <div class="hero-copy stagger">
-          <figure class="node-portrait">
-          <svg class="ring ring-a" viewBox="0 0 200 200" aria-hidden="true">
-            <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="10 8"/>
-            <circle cx="100" cy="100" r="78" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 6"/>
-          </svg>
-          <svg class="ring ring-b" viewBox="0 0 200 200" aria-hidden="true">
-            <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="18 14"/>
-          </svg>
-          <span class="in-packet" aria-hidden="true"></span>
-          <span class="in-packet late" aria-hidden="true"></span>
-          <span class="in-packet later" aria-hidden="true"></span>
-          <img class="node-face" src="/img/avatar-hero.webp" width="168" height="168" alt="Profilbilde av Lars (xdkurbie)" decoding="async">
-          <span class="node-glare" aria-hidden="true"></span>
-          <span class="node-scan" aria-hidden="true"></span>
-        </figure>
-          <p class="sr-only">Et nett av noder for prosjektene. Pakker går langs koblingene mellom Topologi Studio, CS2 Clips, CS2 Settings, TinkerLARS og de andre.</p>
-          <p class="kicker">01 · Krom</p>
-          <p class="kicker">
-          <span class="sr-only">Port 01 · Vg3 Datateknologi · Østfold</span>
-          <span aria-hidden="true" data-scramble data-text="PORT 01 · VG3 DATATEKNOLOGI · ØSTFOLD">PORT 01 · VG3 DATATEKNOLOGI · ØSTFOLD</span>
-        </p>
-          <h1 class="hero-title" id="hero-title">Lars</h1>
-          <p class="hero-quiet">Vg3 Datateknologi i Østfold.</p>
-          <p class="signal-line">
-          <span class="sr-only">Rust · Nettverk · CS2 · Elektronikk</span>
-          <span aria-hidden="true" data-scramble data-text="Rust · Nettverk · CS2 · Elektronikk">Rust · Nettverk · CS2 · Elektronikk</span>
-        </p>
-          <p class="lede">Hei, jeg heter Lars. Jeg går Vg3 Datateknologi i Østfold og lager programmer i Rust, nettverksskisser og verktøy til spillene jeg selv spiller.</p>
-          <nav class="route" aria-label="Stasjoner">
-          <a href="#topologi-studio">01 Topologi</a>
-          <a href="#cs2-clips">02 CS2</a>
-          <a href="#cs2-settings">03 Settings</a>
-          <a href="#tinkerlars">04 Tinker</a>
-        </nav>
-          <div class="hero-cta hero-end">
-            <div class="actions">
-            <a class="btn primary" href="#prosjekter">Se prosjekter <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn" href="https://github.com/xdkurbie">GitHub <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn" href="mailto:xkurbie@gmail.com">E-post <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-            <a class="scroll-ind" href="#ferdigheter">
-              <span class="scroll-box" aria-hidden="true"></span>
-              Scroll
-            </a>
-          </div>
-          <p class="coord" id="coord">10.0.20.48</p>
+  <section class="hero" id="hero" aria-labelledby="hero-tittel">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="/assets/demos-v2/1-chrome-node.poster.webp" srcset="/assets/demos-v2/1-chrome-node.poster-640.webp 640w, /assets/demos-v2/1-chrome-node.poster.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+    </div>
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="kicker">Vg3 Datateknologi · Østfold</p>
+        <h1 id="hero-tittel">Lars</h1>
+        <p class="roles">Rust · Nettverk · CS2 · Elektronikk</p>
+        <p class="lead">Hei, jeg heter Lars. Jeg går Vg3 Datateknologi i Østfold og lager programmer i Rust, nettverksskisser og verktøy til spillene jeg selv spiller.</p>
+        <ul class="chips" aria-label="Utvalgte prosjekter">
+          <li><a href="#topologi-studio"><b>01</b> Topologi Studio</a></li>
+          <li><a href="#cs2-clips"><b>02</b> CS2 Clips</a></li>
+          <li><a href="#cs2-settings"><b>03</b> CS2 Settings</a></li>
+          <li><a href="#tinkerlars"><b>04</b> TinkerLARS</a></li>
+        </ul>
+        <div class="btns">
+          <a class="btn primary" href="#prosjekter">Se prosjekter <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://github.com/xdkurbie">GitHub <span aria-hidden="true">→</span></a>
+          <a class="btn" href="mailto:xkurbie@gmail.com">E-post <span aria-hidden="true">→</span></a>
         </div>
+      </div>
+      <div class="hero-card">
+        <div class="avatar-ring">
+          <img src="/img/avatar-loop.webp" width="168" height="168" alt="Profilbilde av Lars (xdkurbie)">
+        </div>
+        <p class="status"><span class="dot" aria-hidden="true"></span> Vg3 Datateknologi i Østfold</p>
       </div>
     </div>
   </section>
 
-  <section class="chapter" id="ferdigheter" data-chapter="1" data-side="start" aria-labelledby="ferdigheter-tittel">
-    <div class="chapter-pin">
-      <div class="glass-panel panel-start">
-        <div class="stagger">
-          <p class="kicker">02 · Krystall</p>
-          <h2 class="chapter-title" id="ferdigheter-tittel">Ferdigheter</h2>
-          <p class="lede">Det prosjektene er bygget med. Porter, ikke en ekte svitsj.</p>
-          <table class="ports">
-            <caption class="sr-only">Ferdigheter, vist som porter i nettet. Det er ikke en ekte svitsjkonfigurasjon.</caption>
-            <thead>
-              <tr><th scope="col">Port</th><th scope="col">Lag</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">01</th><td>Rust</td></tr>
-              <tr><th scope="row">02</th><td>TypeScript</td></tr>
-              <tr><th scope="row">03</th><td>JavaScript</td></tr>
-              <tr><th scope="row">04</th><td>Python</td></tr>
-              <tr><th scope="row">05</th><td>HTML og CSS</td></tr>
-              <tr><th scope="row">06</th><td>Tauri</td></tr>
-              <tr><th scope="row">07</th><td>KiCad</td></tr>
-              <tr><th scope="row">08</th><td>Git</td></tr>
-              <tr><th scope="row">09</th><td>UniFi</td></tr>
-              <tr><th scope="row">10</th><td>RouterOS</td></tr>
-            </tbody>
-          </table>
-          <ul class="interests" aria-label="Interesser">
-            <li>Programmering i Rust</li>
-            <li>Nettverk, UniFi og VLAN</li>
-            <li>Elektronikk og KiCad</li>
-            <li>CS2 og gaming</li>
-          </ul>
-          <span id="krystall" class="sr-only">Krystall</span>
+  <section id="prosjekter" aria-labelledby="prosjekter-tittel">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">01 · Prosjekter</p>
+          <h2 id="prosjekter-tittel">Utvalgte prosjekter</h2>
         </div>
+        <p>Versjoner og nedlastinger hentes fra GitHub.</p>
+      </div>
+
+      <div class="projects">
+        <article class="project" id="topologi-studio">
+          <div class="media">
+            <div class="shot"><img src="/img/projects/topologi-redigering.webp" srcset="/img/projects/topologi-redigering-800.webp 800w, /img/projects/topologi-redigering.webp 1280w" sizes="(min-width: 1000px) 600px, 92vw" width="1280" height="800" alt="Topologi Studio med UniFi-malen åpen. Mørkt lerret med enhetskort og koblinger, bibliotek til venstre og inspektør til høyre." loading="lazy" decoding="async"></div>
+            <div class="thumbs">
+              <figure><img src="/img/projects/topologi-mal-topp.webp" srcset="/img/projects/topologi-mal-topp-320.webp 320w, /img/projects/topologi-mal-topp.webp 960w" sizes="150px" width="960" height="600" alt="Øvre del av UniFi-malen, med gateway, ONT og VLAN-tagger." loading="lazy" decoding="async"><figcaption>Øvre del av malen</figcaption></figure>
+              <figure><img src="/img/projects/topologi-vlan.webp" srcset="/img/projects/topologi-vlan-320.webp 320w, /img/projects/topologi-vlan.webp 960w" sizes="150px" width="960" height="600" alt="VLAN-tabell og brannmurmatrise i Topologi Studio." loading="lazy" decoding="async"><figcaption>VLAN og brannmur</figcaption></figure>
+              <figure><img src="/img/projects/topologi-inspektor.webp" srcset="/img/projects/topologi-inspektor-320.webp 320w, /img/projects/topologi-inspektor.webp 960w" sizes="150px" width="960" height="600" alt="Inspektøren for et valgt kort i Topologi Studio." loading="lazy" decoding="async"><figcaption>Inspektør</figcaption></figure>
+              <figure><img src="/img/projects/topologi-eksport.webp" srcset="/img/projects/topologi-eksport-320.webp 320w, /img/projects/topologi-eksport.webp 800w" sizes="150px" width="800" height="876" alt="PNG eksportert fra UniFi-malen i Topologi Studio." loading="lazy" decoding="async"><figcaption>Eksportert PNG</figcaption></figure>
+            </div>
+          </div>
+          <div class="body">
+            <p class="meta"><span class="version">v0.1.5</span> · oppdatert <time datetime="2026-10-22">22. oktober 2026</time></p>
+            <h3>Topologi Studio</h3>
+            <p>Program for macOS og Windows for å tegne nettverkstopologi. Laget med Tauri 2 og en TypeScript-frontend som tegner på et SVG-lerret. Grensesnittet er på norsk bokmål.</p>
+            <p>Biblioteket har kort, tekst, piller, tabell, matrise, bilde og enhetsikoner. Koblinger følger portene. Filer lagres som <code>.topo</code>, og du kan eksportere PNG, SVG og PDF.</p>
+            <details class="more">
+              <summary>Nytt i 0.1.4 og 0.1.5, og kjente begrensninger</summary>
+              <p>I 0.1.4 og 0.1.5 kan du legge til og fjerne rader og kolonner i matriser og tabeller, med +/− og en høyreklikkmeny. En krasj ved eksport på Mac er rettet. Nye maler: UniFi Dream Machine SE – Lars, MikroTik-topologi, og Perfekt topologi – UDM SE + MikroTik.</p>
+              <p>v0.1.5 er usignert. Første gang på Mac kan du måtte høyreklikke appen og velge Åpne. macOS krever versjon 11 eller nyere. Windows finnes for x64 og ARM64. PDF-eksporten er et bilde, så teksten kan ikke merkes. Ortogonal ruting går ikke rundt andre elementer.</p>
+            </details>
+            <ul class="tags"><li>Tauri</li><li>Rust</li><li>TypeScript</li><li>SVG</li></ul>
+            <div class="btns">
+              <a class="btn primary small" href="https://github.com/xdkurbie/topologi-studio/releases/download/v0.1.5/Topologi.Studio_0.1.5_universal.dmg">Mac .dmg <span class="size">4,5 MB</span> <span aria-hidden="true">→</span></a>
+              <a class="btn small" href="https://github.com/xdkurbie/topologi-studio/releases/download/v0.1.5/Topologi.Studio_0.1.5_x64-setup.exe">Windows x64 .exe <span class="size">3,6 MB</span> <span aria-hidden="true">→</span></a>
+              <a class="btn small" href="https://github.com/xdkurbie/topologi-studio/releases/tag/v0.1.5">Alle filer <span aria-hidden="true">→</span></a>
+              <a class="btn small" href="https://github.com/xdkurbie/topologi-studio">GitHub <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project flip" id="cs2-clips">
+          <div class="media">
+            <div class="shot"><img src="/img/projects/cs2-highlights.webp" srcset="/img/projects/cs2-highlights-800.webp 800w, /img/projects/cs2-highlights.webp 1280w" sizes="(min-width: 1000px) 600px, 92vw" width="1280" height="800" alt="CS2 Clips på fanen Høydepunkter, med treff fra en de_mirage-demo." loading="lazy" decoding="async"></div>
+            <div class="thumbs">
+              <figure><img src="/img/projects/cs2-matches.webp" srcset="/img/projects/cs2-matches-320.webp 320w, /img/projects/cs2-matches.webp 960w" sizes="150px" width="960" height="600" alt="Fanen Kamper i CS2 Clips." loading="lazy" decoding="async"><figcaption>Kamper</figcaption></figure>
+              <figure><img src="/img/projects/cs2-clips.webp" srcset="/img/projects/cs2-clips-320.webp 320w, /img/projects/cs2-clips.webp 960w" sizes="150px" width="960" height="600" alt="Fanen Klipp i CS2 Clips. Miniatyrbildene er genererte prøvevideoer." loading="lazy" decoding="async"><figcaption>Klipp</figcaption></figure>
+              <figure><img src="/img/projects/cs2-montage.webp" srcset="/img/projects/cs2-montage-320.webp 320w, /img/projects/cs2-montage.webp 960w" sizes="150px" width="960" height="600" alt="Fanen Montasje i CS2 Clips." loading="lazy" decoding="async"><figcaption>Montasje</figcaption></figure>
+              <figure><img src="/img/projects/cs2-settings.webp" srcset="/img/projects/cs2-settings-320.webp 320w, /img/projects/cs2-settings.webp 960w" sizes="150px" width="960" height="600" alt="Fanen Innstillinger i CS2 Clips." loading="lazy" decoding="async"><figcaption>Innstillinger</figcaption></figure>
+            </div>
+            <p class="cap">Skjermbildene er appen på Linux med en offentlig CS2-testdemo (de_mirage). Miniatyrbildene i klipp-fanen er genererte prøvevideoer, ikke ekte opptak.</p>
+          </div>
+          <div class="body">
+            <p class="meta"><span class="version">v0.2.0</span> · oppdatert <time datetime="2026-10-14">14. oktober 2026</time></p>
+            <h3>CS2 Clips</h3>
+            <p>Finner høydepunkter i Counter-Strike 2-demoer, tar opp via spillets egen demo-avspilling og setter klippene sammen til en montasje. Kjører lokalt. Skrivebordsappen er Rust med egui. Nettsiden er Leptos og WebAssembly.</p>
+            <p>Den finner blant annet 2K–5K, ace, clutches, noscope, wallbang, røyk- og blind-kills. Windows-zipen inneholder også kommandolinjeverktøyet. Opptak trenger ffmpeg.</p>
+            <details class="more">
+              <summary>Om macOS og testing</summary>
+              <p>På macOS kan du se kamper, analysere demoer og bygge montasje. Opptak krever CS2 på Windows og er implementert, men ikke testet ende-til-ende ennå. Steam-historikken er testet mot en etterlignet HTTP-tjeneste, ikke det ekte API-et. Appen på macOS er ad-hoc-signert, ikke notarisert.</p>
+            </details>
+            <ul class="tags"><li>Rust</li><li>egui</li><li>Leptos</li><li>WebAssembly</li></ul>
+            <div class="btns">
+              <a class="btn primary small" href="https://github.com/xdkurbie/cs2-clips/releases/download/v0.2.0/CS2Clips-windows-x64.exe">Windows x64 .exe <span class="size">10,4 MB</span> <span aria-hidden="true">→</span></a>
+              <a class="btn small" href="https://github.com/xdkurbie/cs2-clips/releases/download/v0.2.0/CS2Clips-macos-universal.zip">macOS .zip <span class="size">9,2 MB</span> <span aria-hidden="true">→</span></a>
+              <a class="btn small" href="https://xdkurbie.github.io/cs2-clips/">Nettside <span aria-hidden="true">→</span></a>
+              <a class="btn small" href="https://github.com/xdkurbie/cs2-clips">GitHub <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" id="cs2-settings">
+          <div class="media">
+            <div class="shot"><img src="/img/projects/cs2-settings-app.webp" srcset="/img/projects/cs2-settings-app-800.webp 800w, /img/projects/cs2-settings-app.webp 1280w" sizes="(min-width: 1000px) 600px, 92vw" width="1280" height="800" alt="CS2 Settings med fanen Crosshair / Scopes. Grønt rutenett, statisk crosshair og eksportknapper. Egen grafikk, ikke Valve sine filer." loading="lazy" decoding="async"></div>
+            <div class="thumbs three">
+              <figure><img src="/img/projects/cs2-settings-crosshair.webp" srcset="/img/projects/cs2-settings-crosshair-320.webp 320w, /img/projects/cs2-settings-crosshair.webp 960w" sizes="150px" width="960" height="600" alt="Spill-fanen i CS2 Settings, med lengde og tykkelse på crosshair." loading="lazy" decoding="async"><figcaption>Crosshair</figcaption></figure>
+              <figure><img src="/img/projects/cs2-settings-video.webp" srcset="/img/projects/cs2-settings-video-320.webp 320w, /img/projects/cs2-settings-video.webp 960w" sizes="150px" width="960" height="600" alt="Avansert video i CS2 Settings, med V-Sync, FPS-tak og forhåndsvisning." loading="lazy" decoding="async"><figcaption>Video</figcaption></figure>
+              <figure><img src="/img/projects/cs2-settings-lobby.webp" srcset="/img/projects/cs2-settings-lobby-320.webp 320w, /img/projects/cs2-settings-lobby.webp 960w" sizes="150px" width="960" height="600" alt="CS2 Settings over en uskarp bakgrunn, med Game og Crosshair åpent." loading="lazy" decoding="async"><figcaption>Game</figcaption></figure>
+            </div>
+          </div>
+          <div class="body">
+            <p class="meta"><span class="version">v1.1.0</span> · oppdatert <time datetime="2026-11-04">4. november 2026</time></p>
+            <h3>CS2 Settings</h3>
+            <p>Skrivebordsprogram for Windows og Mac Intel som gjenskaper innstillingsvinduet i Counter-Strike 2. Laget i Rust med egui. Grafikken er original og er ikke Valve sine filer. Det er ikke en offisiell app fra Valve.</p>
+            <p>Fanene følger et Panorama-lignende oppsett for video, lyd, spill og tastatur. Crosshair og scopes har cvars fra Rush Hour-oppdateringen etter september 2026. Du kan skrive egne kommandoer, velge proff-presets (donk, nuro og ti maler) og eksportere autoexec.cfg, cs2_video.txt og binds.cfg.</p>
+            <details class="more">
+              <summary>Nytt i v1.1.0 og om signering</summary>
+              <p>v1.1.0 legger til Import Settings (lim inn game/csgo/cfg og Steam 730 cfg-stier). v1.1.0 er usignert. Første gang på Mac kan du høyreklikke appen og velge Åpne. Skjermbildene viser programmets eget vindu.</p>
+            </details>
+            <ul class="tags"><li>Rust</li><li>egui</li></ul>
+            <div class="btns">
+              <a class="btn primary small" href="https://github.com/xdkurbie/cs2-settings/releases/download/v1.1.0/CS2Settings.exe">Windows .exe <span class="size">6,0 MB</span> <span aria-hidden="true">→</span></a>
+              <a class="btn small" href="https://github.com/xdkurbie/cs2-settings/releases/download/v1.1.0/CS2Settings-macos-intel.dmg">Mac Intel .dmg <span class="size">3,7 MB</span> <span aria-hidden="true">→</span></a>
+              <a class="btn small" href="https://github.com/xdkurbie/cs2-settings/releases/tag/v1.1.0">Alle filer <span aria-hidden="true">→</span></a>
+              <a class="btn small" href="https://github.com/xdkurbie/cs2-settings">GitHub <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project flip" id="tinkerlars">
+          <div class="media">
+            <ul class="spec">
+              <li><b>3D</b> Boks, sylinder, kule, kjegle og torus. Hull, CSG-gruppe og binær STL.</li>
+              <li><b>Krets</b> Arduino Uno, motstand, LED, knapp og ledning. DC-løser viser strøm og brente LED-er.</li>
+              <li><b>Kode</b> Blockly lager Arduino C++ og kjører blink-eksempelet i simulatoren.</li>
+            </ul>
+            <p class="cap placeholder">Plassholder: skjermbilde av TinkerLARS mangler på siden i dag.</p>
+          </div>
+          <div class="body">
+            <p class="meta"><span class="version">v0.1.0</span> · oppdatert <time datetime="2026-10-13">13. oktober 2026</time></p>
+            <h3>TinkerLARS</h3>
+            <p>Nettleserapp for 3D-design, enkle kretser og kodeblokker, laget som Vg3-prosjekt. Inspirert av ideen bak nybegynnerverktøy som Tinkercad, men skrevet fra bunnen av på åpne biblioteker. Ikke tilknyttet Autodesk. Grensesnittet finnes på norsk og engelsk.</p>
+            <details class="more">
+              <summary>Kjente begrensninger</summary>
+              <p>3D-scener lagres ikke ennå. Shift-klikk er den eneste måten å velge former for gruppering. Kretsløseren er bare DC, og komponenter plasseres med nedtrekkslister, ikke ved å dra.</p>
+            </details>
+            <ul class="tags"><li>three.js</li><li>Blockly</li><li>JavaScript</li></ul>
+            <div class="btns">
+              <a class="btn primary small" href="https://xdkurbie.github.io/tinkerlars/">Åpne appen <span aria-hidden="true">→</span></a>
+              <a class="btn small" href="https://github.com/xdkurbie/tinkerlars/releases/download/v0.1.0/tinkerlars-0.1.0-web.zip">Web-zip <span class="size">368 KB</span> <span aria-hidden="true">→</span></a>
+              <a class="btn small" href="https://github.com/xdkurbie/tinkerlars">GitHub <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="sub" id="flere">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Flere prosjekter</p>
+            <h2 id="flere-tittel" style="font-size:clamp(28px,3.4vw,40px)">Andre ting jeg har laget</h2>
+          </div>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrer prosjekter">
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">Alle</button>
+          <button type="button" class="filter" data-filter="verktoy" aria-pressed="false">Verktøy</button>
+          <button type="button" class="filter" data-filter="web" aria-pressed="false">Web</button>
+          <button type="button" class="filter" data-filter="spill" aria-pressed="false">Spill</button>
+          <button type="button" class="filter" data-filter="skole" aria-pressed="false">Skole</button>
+        </div>
+        <div class="grid" id="more-grid">
+          <article class="card" id="dune-overlay" data-category="verktoy">
+            <p class="meta"><span class="version">v0.1.0</span> · <time datetime="2026-10-12">12. oktober 2026</time></p>
+            <h3>Dune Overlay</h3>
+            <p>Gjennomsiktig kartoverlegg for Dune: Awakening, laget med Electron. Egne markører, hurtigtaster og valgfri OCR av koordinater på skjermen. Ingen kartgrafikk følger med. Du legger inn et bilde du selv har rett til.</p>
+            <p class="note">Virker over vindu og borderless, ikke eksklusiv fullskjerm. OCR avhenger av at spillet viser koordinater. v0.1.0 er en portabel Windows-.exe.</p>
+            <ul class="tags"><li>Electron</li><li>JavaScript</li></ul>
+            <div class="links">
+              <a class="btn primary" href="https://github.com/xdkurbie/dune-overlay/releases/download/v0.1.0/DuneOverlay-0.1.0-portable.exe">Windows .exe <span class="size">72,9 MB</span> <span aria-hidden="true">→</span></a>
+              <a class="btn" href="https://github.com/xdkurbie/dune-overlay">GitHub <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="card" id="gaming-companion" data-category="verktoy">
+            <p class="meta"><span class="version">v1.0.0</span> · <time datetime="2026-10-12">12. oktober 2026</time></p>
+            <h3>Gaming Companion</h3>
+            <p>AI-spillassistent for Windows som leser skjermen, kan sende tastatur og mus, og har ferdigheter for Elden Ring, Dune: Awakening og Rocket League. Kan bruke en OpenAI-kompatibel modell og MCP-tillegg. Dry-run er på som standard. Nødstopp er F12.</p>
+            <p class="note">Ferdighetene er enhetstestet, men ikke verifisert mot de ekte spillene. Tastene er forslag. Automatisk input i nettspill kan bryte vilkårene og utløse anti-cheat. README-en sier at det er for moro, læring og offline spill.</p>
+            <ul class="tags"><li>Python</li><li>Windows</li></ul>
+            <div class="links">
+              <a class="btn primary" href="https://github.com/xdkurbie/gaming-companion/releases/download/v1.0.0/GamingCompanion.exe">Windows .exe <span class="size">32,4 MB</span> <span aria-hidden="true">→</span></a>
+              <a class="btn" href="https://github.com/xdkurbie/gaming-companion">GitHub <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="card" id="norsk-stream-hub" data-category="web">
+            <p class="meta"><time datetime="2026-05-08">8. mai 2026</time></p>
+            <h3>Norsk Stream Hub</h3>
+            <p>Stremio-tillegg (NORGE-HUB) som slår opp norske strømmelenker for film og serier: NRK, TV 2 Play, Max, Strim, Viaplay, Prime Video og SkyShowtime, via JustWatch. Kjører på Vercel.</p>
+            <p class="note">Roten på Vercel svarer 404. Manifestet, som Stremio bruker, svarer.</p>
+            <ul class="tags"><li>JavaScript</li><li>Stremio</li></ul>
+            <div class="links">
+              <a class="btn" href="https://norsk-stream-hub.vercel.app/manifest.json">Stremio-manifest <span aria-hidden="true">→</span></a>
+              <a class="btn" href="https://github.com/xdkurbie/norsk-stream-hub">GitHub <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="card" id="bookmarked" data-category="skole">
+            <p class="meta"><time datetime="2026-09-23">23. september 2026</time></p>
+            <h3>Bookmarked</h3>
+            <p>Samling med Vg3-ressurser: bokmerkesiden «Lars sine bokmerker», nettverksdokumentasjon, topologi-SVG-er og en bruksanvisning for Windows Server 2025. Repoet har ingen README.</p>
+            <ul class="tags"><li>HTML</li></ul>
+            <div class="links"><a class="btn" href="https://github.com/xdkurbie/bookmarked">GitHub <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" id="snake-game" data-category="spill">
+            <p class="meta"><time datetime="2026-01-16">16. januar 2026</time></p>
+            <h3>Snake Game</h3>
+            <p>Klassisk Snake med HTML5 Canvas og toppliste i Firebase. Kan spilles her. README-en peker også på en egen Firebase-host.</p>
+            <ul class="tags"><li>HTML</li><li>JavaScript</li><li>Firebase</li></ul>
+            <div class="links">
+              <a class="btn primary" href="/snake-game/">Spill <span aria-hidden="true">→</span></a>
+              <a class="btn" href="https://github.com/xdkurbie/snake-game">GitHub <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="card" id="flappy-student" data-category="spill">
+            <p class="meta">Skoleprosjekt</p>
+            <h3>Flappy Student</h3>
+            <p>Reaksjonsspill i Flappy-stil, laget som skoleprosjekt. Det ligger bare på denne siden, ikke som et eget GitHub-repo.</p>
+            <ul class="tags"><li>HTML</li><li>JavaScript</li><li>Canvas</li></ul>
+            <div class="links"><a class="btn primary" href="/flappy-student/">Spill <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" id="cs2-config-manager" data-category="web">
+            <p class="meta"><time datetime="2026-01-12">12. januar 2026</time></p>
+            <h3>CS2 Config Manager</h3>
+            <p>Nettapp for CS2-konfigurasjoner: video, lyd, gameplay, sikte, viewmodel, nettverk, HUD og radar, import og eksport av .cfg, proff-presets og en case-åpner. React, TypeScript og Vite. Ingen ferdig utgivelse. Kjøres lokalt med npm.</p>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li></ul>
+            <div class="links"><a class="btn" href="https://github.com/xdkurbie/cs2-config-manager">GitHub <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" id="cs2-config-webapp" data-category="web">
+            <p class="meta"><time datetime="2026-01-10">10. januar 2026</time></p>
+            <h3>CS2 Settings Manager</h3>
+            <p>Én HTML-fil som leser CS2-.cfg-filer, med React og Tailwind fra CDN. README-en beskriver den som en rask skisse og peker på zip-filen som selve prosjektet.</p>
+            <ul class="tags"><li>HTML</li><li>React</li></ul>
+            <div class="links"><a class="btn" href="https://github.com/xdkurbie/cs2-config-manager-webapp-">GitHub <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" id="xdkurbie-3d" data-category="web">
+            <p class="meta">Hentet fra GitHub · TypeScript · <time datetime="2026-11-18">18. november 2026</time></p>
+            <h3>xdkurbie-3d</h3>
+            <p>xdkurbie 3D WebGL portfolio</p>
+            <ul class="tags"><li>TypeScript</li></ul>
+            <div class="links">
+              <a class="btn" href="https://xdkurbie.github.io/xdkurbie-3d/">Nettside <span aria-hidden="true">→</span></a>
+              <a class="btn" href="https://github.com/xdkurbie/xdkurbie-3d">GitHub <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="card" id="imgui-csco-chair" data-category="annet">
+            <p class="meta"><time datetime="2025-06-14">14. juni 2025</time></p>
+            <h3>imgui-csco-chair</h3>
+            <p>Repoet inneholder ingen kildekode. README-en er bare linjen «very comfy chair for csco».</p>
+            <div class="links"><a class="btn" href="https://github.com/xdkurbie/imgui-csco-chair">GitHub <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" id="denne-siden" data-category="web">
+            <p class="meta"><time datetime="2026-12-15">15. desember 2026</time></p>
+            <h3>Denne nettsiden</h3>
+            <p>Porteføljen du ser på. Statisk HTML, CSS og JavaScript, publisert med GitHub Pages.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <div class="links"><a class="btn" href="https://github.com/xdkurbie/xdkurbie.github.io">GitHub <span aria-hidden="true">→</span></a></div>
+          </article>
+        </div>
+        <p class="empty" id="filter-empty" hidden>Ingen prosjekter i denne kategorien.</p>
       </div>
     </div>
   </section>
 
-  <section class="chapter chapter-flow" id="prosjekter" data-chapter="2" data-side="end" aria-labelledby="prosjekter-tittel">
-    <div class="chapter-pin">
-      <div class="glass-panel panel-end">
-        <div class="stagger">
-          <p class="kicker">03 · Prosjekter</p>
-          <div class="section-head">
-        <h2 id="prosjekter-tittel">Utvalgte prosjekter</h2>
-        <p>Teksten under er det repoene faktisk beskriver. Versjoner og nedlastinger oppdateres fra GitHub når nettleseren får svar. Uten JavaScript står det som var riktig 20. oktober 2026.</p>
+  <section class="alt" id="ferdigheter" aria-labelledby="ferdigheter-tittel">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">02 · Ferdigheter</p>
+          <h2 id="ferdigheter-tittel">Ferdigheter</h2>
+        </div>
+        <p>Det prosjektene er bygget med.</p>
       </div>
-        </div>
-<article class="station" data-tone="signal" id="topologi-studio" data-repo="topologi-studio" data-version="v0.1.5">
-      <div class="station-sticky">
-        <div class="visual">
-          <svg class="schematic" viewBox="0 0 360 240" aria-hidden="true">
-            <path class="cable" pathLength="1" d="M30 120 H120 V48 H250"/>
-            <path class="cable" pathLength="1" d="M120 120 V190 H300"/>
-            <path class="cable" pathLength="1" d="M250 48 V120 H330"/>
-            <circle cx="30" cy="120" r="4" fill="currentColor"/>
-            <circle cx="250" cy="48" r="4" fill="currentColor"/>
-            <circle cx="300" cy="190" r="4" fill="currentColor"/>
-            <circle cx="330" cy="120" r="4" fill="currentColor"/>
-            <circle class="flow f1" r="3.5"/>
-            <circle class="flow f2" r="3"/>
-          </svg>
-          <div class="shot-frame">
-            <img
-              class="shot" loading="lazy"
-              src="/img/projects/topologi-redigering.webp"
-              srcset="/img/projects/topologi-redigering-800.webp 800w, /img/projects/topologi-redigering.webp 1280w"
-              sizes="(min-width: 980px) 560px, 100vw"
-              width="1280"
-              height="800"
-              alt="Topologi Studio med UniFi-malen åpen. Mørkt lerret med enhetskort og koblinger, bibliotek til venstre og inspektør til høyre."
-              decoding="async">
-          </div>
-          <div class="shot-row" tabindex="0" aria-label="Flere skjermbilder fra Topologi Studio">
-            <figure>
-              <img src="/img/projects/topologi-mal-topp.webp" srcset="/img/projects/topologi-mal-topp-320.webp 320w, /img/projects/topologi-mal-topp.webp 960w" sizes="(max-width: 720px) 40vw, 9.5rem" width="960" height="600" alt="Øvre del av UniFi-malen, med gateway, ONT og VLAN-tagger." loading="lazy" decoding="async">
-              <figcaption>Øvre del av malen</figcaption>
-            </figure>
-            <figure>
-              <img src="/img/projects/topologi-vlan.webp" srcset="/img/projects/topologi-vlan-320.webp 320w, /img/projects/topologi-vlan.webp 960w" sizes="(max-width: 720px) 40vw, 9.5rem" width="960" height="600" alt="VLAN-tabell og brannmurmatrise i Topologi Studio." loading="lazy" decoding="async">
-              <figcaption>VLAN og brannmur</figcaption>
-            </figure>
-            <figure>
-              <img src="/img/projects/topologi-inspektor.webp" srcset="/img/projects/topologi-inspektor-320.webp 320w, /img/projects/topologi-inspektor.webp 960w" sizes="(max-width: 720px) 40vw, 9.5rem" width="960" height="600" alt="Inspektøren for et valgt kort i Topologi Studio." loading="lazy" decoding="async">
-              <figcaption>Inspektør</figcaption>
-            </figure>
-            <figure>
-              <img src="/img/projects/topologi-eksport.webp" srcset="/img/projects/topologi-eksport-320.webp 320w, /img/projects/topologi-eksport.webp 800w" sizes="(max-width: 720px) 40vw, 9.5rem" width="800" height="876" alt="PNG eksportert fra UniFi-malen i Topologi Studio." loading="lazy" decoding="async">
-              <figcaption>Eksportert PNG</figcaption>
-            </figure>
-          </div>
-          <ul class="pills" aria-label="Deler av UniFi-malen">
-            <li>Gateway</li>
-            <li>VLAN</li>
-            <li>Brannmur</li>
-          </ul>
-        </div>
-        <div class="feature-copy">
-          <p class="meta"><span class="version">v0.1.5</span> · oppdatert <time class="repo-time" datetime="2026-10-22">22. oktober 2026</time></p>
-          <h3>Topologi Studio</h3>
-          <p>Program for macOS og Windows for å tegne nettverkstopologi. Laget med Tauri 2 og en TypeScript-frontend som tegner på et SVG-lerret. Grensesnittet er på norsk bokmål.</p>
-          <p>Biblioteket har kort, tekst, piller, tabell, matrise, bilde og enhetsikoner. Koblinger følger portene. Filer lagres som <span lang="en">.topo</span>, og du kan eksportere PNG, SVG og PDF.</p>
-          <p>I 0.1.4 og 0.1.5 kan du legge til og fjerne rader og kolonner i matriser og tabeller, med +/− og en høyreklikkmeny. En krasj ved eksport på Mac er rettet. Nye maler: UniFi Dream Machine SE – Lars, MikroTik-topologi, og Perfekt topologi – UDM SE + MikroTik.</p>
-          <p class="note">v0.1.5 er usignert. Første gang på Mac kan du måtte høyreklikke appen og velge Åpne. macOS krever versjon 11 eller nyere. Windows finnes for x64 og ARM64. PDF-eksporten er et bilde, så teksten kan ikke merkes. Ortogonal ruting går ikke rundt andre elementer.</p>
-          <ul class="tags">
-            <li>Tauri</li>
-            <li>Rust</li>
-            <li>TypeScript</li>
-            <li>SVG</li>
-          </ul>
-          <div class="actions">
-            <div class="downloads" data-downloads>
-              <a class="btn primary" href="https://github.com/xdkurbie/topologi-studio/releases/download/v0.1.5/Topologi.Studio_0.1.5_universal.dmg">Mac <span class="size">.dmg 4,5 MB</span><span class="arrow" aria-hidden="true">→</span></a>
-              <a class="btn" href="https://github.com/xdkurbie/topologi-studio/releases/download/v0.1.5/Topologi.Studio_0.1.5_x64-setup.exe">Windows x64 <span class="size">.exe 3,6 MB</span><span class="arrow" aria-hidden="true">→</span></a>
-              <a class="btn" href="https://github.com/xdkurbie/topologi-studio/releases/download/v0.1.5/Topologi.Studio_0.1.5_x64_en-US.msi">Windows x64 <span class="size">.msi 4,2 MB</span><span class="arrow" aria-hidden="true">→</span></a>
-              <a class="btn" href="https://github.com/xdkurbie/topologi-studio/releases/download/v0.1.5/Topologi.Studio_0.1.5_arm64-setup.exe">Windows ARM64 <span class="size">.exe 3,5 MB</span><span class="arrow" aria-hidden="true">→</span></a>
-              <a class="btn ghost" data-release-page href="https://github.com/xdkurbie/topologi-studio/releases/tag/v0.1.5">Utgivelse 0.1.5 <span class="arrow" aria-hidden="true">→</span></a>
-            </div>
-            <a class="btn ghost" href="https://github.com/xdkurbie/topologi-studio">GitHub <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="station" data-tone="packet" id="cs2-clips" data-repo="cs2-clips" data-version="v0.2.0">
-      <div class="station-sticky">
-        <div class="visual">
-          <div class="killfeed" aria-hidden="true">
-            <span>2K</span><span>5K</span><span>ACE</span><span>CLUTCH</span><span>NOSCOPE</span><span>WALLBANG</span>
-          </div>
-          <div class="shot-frame">
-            <img
-              class="shot" loading="lazy"
-              src="/img/projects/cs2-highlights.webp"
-              srcset="/img/projects/cs2-highlights-800.webp 800w, /img/projects/cs2-highlights.webp 1280w"
-              sizes="(min-width: 980px) 560px, 100vw"
-              width="1280"
-              height="800"
-              alt="CS2 Clips på fanen Høydepunkter, med treff fra en de_mirage-demo."
-              loading="lazy"
-              decoding="async">
-          </div>
-          <div class="shot-row" tabindex="0" aria-label="Flere skjermbilder fra CS2 Clips">
-            <figure>
-              <img src="/img/projects/cs2-matches.webp" srcset="/img/projects/cs2-matches-320.webp 320w, /img/projects/cs2-matches.webp 960w" sizes="(max-width: 720px) 40vw, 9.5rem" width="960" height="600" alt="Fanen Kamper i CS2 Clips." loading="lazy" decoding="async">
-              <figcaption>Kamper</figcaption>
-            </figure>
-            <figure>
-              <img src="/img/projects/cs2-clips.webp" srcset="/img/projects/cs2-clips-320.webp 320w, /img/projects/cs2-clips.webp 960w" sizes="(max-width: 720px) 40vw, 9.5rem" width="960" height="600" alt="Fanen Klipp i CS2 Clips. Miniatyrbildene er genererte prøvevideoer." loading="lazy" decoding="async">
-              <figcaption>Klipp</figcaption>
-            </figure>
-            <figure>
-              <img src="/img/projects/cs2-montage.webp" srcset="/img/projects/cs2-montage-320.webp 320w, /img/projects/cs2-montage.webp 960w" sizes="(max-width: 720px) 40vw, 9.5rem" width="960" height="600" alt="Fanen Montasje i CS2 Clips." loading="lazy" decoding="async">
-              <figcaption>Montasje</figcaption>
-            </figure>
-            <figure>
-              <img src="/img/projects/cs2-settings.webp" srcset="/img/projects/cs2-settings-320.webp 320w, /img/projects/cs2-settings.webp 960w" sizes="(max-width: 720px) 40vw, 9.5rem" width="960" height="600" alt="Fanen Innstillinger i CS2 Clips." loading="lazy" decoding="async">
-              <figcaption>Innstillinger</figcaption>
-            </figure>
-          </div>
-          <p class="meta">Skjermbildene er appen på Linux med en offentlig CS2-testdemo (de_mirage). Miniatyrbildene i klipp-fanen er genererte prøvevideoer, ikke ekte opptak.</p>
-        </div>
-        <div class="feature-copy">
-          <p class="meta"><span class="version">v0.2.0</span> · oppdatert <time class="repo-time" datetime="2026-10-14">14. oktober 2026</time></p>
-          <h3>CS2 Clips</h3>
-          <p>Finner høydepunkter i Counter-Strike 2-demoer, tar opp via spillets egen demo-avspilling og setter klippene sammen til en montasje. Kjører lokalt. Skrivebordsappen er Rust med egui. Nettsiden er Leptos og WebAssembly.</p>
-          <p>Den finner blant annet 2K–5K, ace, clutches, noscope, wallbang, røyk- og blind-kills. Windows-zipen inneholder også kommandolinjeverktøyet. Opptak trenger ffmpeg.</p>
-          <p class="note">På macOS kan du se kamper, analysere demoer og bygge montasje. Opptak krever CS2 på Windows og er implementert, men ikke testet ende-til-ende ennå. Steam-historikken er testet mot en etterlignet HTTP-tjeneste, ikke det ekte API-et. Appen på macOS er ad-hoc-signert, ikke notarisert.</p>
-          <ul class="tags">
-            <li>Rust</li>
-            <li>egui</li>
-            <li>Leptos</li>
-            <li>WebAssembly</li>
-          </ul>
-          <div class="actions">
-            <div class="downloads" data-downloads>
-              <a class="btn primary" href="https://github.com/xdkurbie/cs2-clips/releases/download/v0.2.0/CS2Clips-windows-x64.exe">Windows x64 .exe <span class="size">10,4 MB</span><span class="arrow" aria-hidden="true">→</span></a>
-              <a class="btn" href="https://github.com/xdkurbie/cs2-clips/releases/download/v0.2.0/CS2Clips-macos-universal.zip">macOS .zip <span class="size">9,2 MB</span><span class="arrow" aria-hidden="true">→</span></a>
-              <a class="btn ghost" data-release-page href="https://github.com/xdkurbie/cs2-clips/releases/tag/v0.2.0">Alle filer <span class="arrow" aria-hidden="true">→</span></a>
-            </div>
-            <a class="btn ghost" href="https://xdkurbie.github.io/cs2-clips/">Nettside <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn ghost" href="https://github.com/xdkurbie/cs2-clips">GitHub <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="station" data-tone="signal" id="cs2-settings" data-repo="cs2-settings" data-version="v1.1.0">
-      <div class="station-sticky">
-        <div class="visual">
-          <div class="shot-frame">
-            <img
-              class="shot" loading="lazy"
-              src="/img/projects/cs2-settings-app.webp"
-              srcset="/img/projects/cs2-settings-app-800.webp 800w, /img/projects/cs2-settings-app.webp 1280w"
-              sizes="(min-width: 980px) 560px, 100vw"
-              width="1280"
-              height="800"
-              alt="CS2 Settings med fanen Crosshair / Scopes. Grønt rutenett, statisk crosshair og eksportknapper. Egen grafikk, ikke Valve sine filer."
-              decoding="async">
-          </div>
-          <div class="shot-row" tabindex="0" aria-label="Flere skjermbilder fra CS2 Settings">
-            <figure>
-              <img src="/img/projects/cs2-settings-crosshair.webp" srcset="/img/projects/cs2-settings-crosshair-320.webp 320w, /img/projects/cs2-settings-crosshair.webp 960w" sizes="(max-width: 720px) 40vw, 9.5rem" width="960" height="600" alt="Spill-fanen i CS2 Settings, med lengde og tykkelse på crosshair." loading="lazy" decoding="async">
-              <figcaption>Crosshair</figcaption>
-            </figure>
-            <figure>
-              <img src="/img/projects/cs2-settings-video.webp" srcset="/img/projects/cs2-settings-video-320.webp 320w, /img/projects/cs2-settings-video.webp 960w" sizes="(max-width: 720px) 40vw, 9.5rem" width="960" height="600" alt="Avansert video i CS2 Settings, med V-Sync, FPS-tak og forhåndsvisning." loading="lazy" decoding="async">
-              <figcaption>Video</figcaption>
-            </figure>
-            <figure>
-              <img src="/img/projects/cs2-settings-lobby.webp" srcset="/img/projects/cs2-settings-lobby-320.webp 320w, /img/projects/cs2-settings-lobby.webp 960w" sizes="(max-width: 720px) 40vw, 9.5rem" width="960" height="600" alt="CS2 Settings over en uskarp bakgrunn, med Game og Crosshair åpent." loading="lazy" decoding="async">
-              <figcaption>Game</figcaption>
-            </figure>
-          </div>
-        </div>
-        <div class="feature-copy">
-          <p class="meta"><span class="version">v1.1.0</span> · oppdatert <time class="repo-time" datetime="2026-11-04">4. november 2026</time></p>
-          <h3>CS2 Settings</h3>
-          <p>Skrivebordsprogram for Windows og Mac Intel som gjenskaper innstillingsvinduet i Counter-Strike 2. Laget i Rust med egui. Grafikken er original og er ikke Valve sine filer. Det er ikke en offisiell app fra Valve.</p>
-          <p>Fanene følger et Panorama-lignende oppsett for video, lyd, spill og tastatur. Crosshair og scopes har cvars fra Rush Hour-oppdateringen etter september 2026. Du kan skrive egne kommandoer, velge proff-presets (donk, nuro og ti maler) og eksportere autoexec.cfg, cs2_video.txt og binds.cfg.</p>
-          <p>v1.1.0 legger til Import Settings (lim inn game/csgo/cfg og Steam 730 cfg-stier).</p>
-          <p class="note">v1.1.0 er usignert. Første gang på Mac kan du høyreklikke appen og velge Åpne. Skjermbildene viser programmets eget vindu.</p>
-          <ul class="tags">
-            <li>Rust</li>
-            <li>egui</li>
-          </ul>
-          <div class="actions">
-            <div class="downloads" data-downloads>
-              <a class="btn primary" href="https://github.com/xdkurbie/cs2-settings/releases/download/v1.1.0/CS2Settings-macos-intel.dmg">Mac Intel .dmg <span class="size">3,7 MB</span><span class="arrow" aria-hidden="true">→</span></a>
-              <a class="btn" href="https://github.com/xdkurbie/cs2-settings/releases/download/v1.1.0/CS2Settings-macos-intel.zip">Mac Intel .zip <span class="size">3,3 MB</span><span class="arrow" aria-hidden="true">→</span></a>
-              <a class="btn" href="https://github.com/xdkurbie/cs2-settings/releases/download/v1.1.0/CS2Settings.exe">Windows .exe <span class="size">6,0 MB</span><span class="arrow" aria-hidden="true">→</span></a>
-              <a class="btn ghost" data-release-page href="https://github.com/xdkurbie/cs2-settings/releases/tag/v1.1.0">Alle filer <span class="arrow" aria-hidden="true">→</span></a>
-            </div>
-            <a class="btn ghost" href="https://github.com/xdkurbie/cs2-settings">GitHub <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="station" data-tone="flare" id="tinkerlars" data-repo="tinkerlars" data-version="v0.1.0">
-      <div class="station-sticky">
-        <div class="visual">
-          <svg class="pcb" viewBox="0 0 360 220" aria-hidden="true">
-            <rect x="8" y="8" width="344" height="204" rx="16" fill="none" stroke="currentColor" stroke-width="1.2"/>
-            <path class="cable" pathLength="1" d="M40 40 H160 V110 H300"/>
-            <path class="cable" pathLength="1" d="M40 70 H90 V170 H240"/>
-            <path class="cable" pathLength="1" d="M160 40 V180 H320"/>
-            <circle class="led" cx="300" cy="110" r="8"/>
-            <circle cx="40" cy="40" r="3" fill="currentColor"/>
-            <circle cx="40" cy="70" r="3" fill="currentColor"/>
-            <circle cx="240" cy="170" r="3" fill="currentColor"/>
-            <circle class="flow f3" r="3.5"/>
-            <circle class="flow f4" r="3"/>
-          </svg>
-          <ul class="spec">
-            <li><span>3D</span> Boks, sylinder, kule, kjegle og torus. Hull, CSG-gruppe og binær STL.</li>
-            <li><span>Krets</span> Arduino Uno, motstand, LED, knapp og ledning. DC-løser viser strøm og brente LED-er.</li>
-            <li><span>Kode</span> Blockly lager Arduino C++ og kjører blink-eksempelet i simulatoren.</li>
-          </ul>
-        </div>
-        <div class="feature-copy">
-          <p class="meta"><span class="version">v0.1.0</span> · oppdatert <time class="repo-time" datetime="2026-10-13">13. oktober 2026</time></p>
-          <h3>TinkerLARS</h3>
-          <p>Nettleserapp for 3D-design, enkle kretser og kodeblokker, laget som Vg3-prosjekt. Inspirert av ideen bak nybegynnerverktøy som Tinkercad, men skrevet fra bunnen av på åpne biblioteker. Ikke tilknyttet Autodesk. Grensesnittet finnes på norsk og engelsk.</p>
-          <p class="note">3D-scener lagres ikke ennå. Shift-klikk er den eneste måten å velge former for gruppering. Kretsløseren er bare DC, og komponenter plasseres med nedtrekkslister, ikke ved å dra.</p>
-          <ul class="tags">
-            <li>three.js</li>
-            <li>Blockly</li>
-            <li>JavaScript</li>
-          </ul>
-          <div class="actions">
-            <div class="downloads" data-downloads>
-              <a class="btn" href="https://github.com/xdkurbie/tinkerlars/releases/download/v0.1.0/tinkerlars-0.1.0-web.zip">Web-zip <span class="size">368 KB</span><span class="arrow" aria-hidden="true">→</span></a>
-              <a class="btn ghost" data-release-page href="https://github.com/xdkurbie/tinkerlars/releases/tag/v0.1.0">Alle filer <span class="arrow" aria-hidden="true">→</span></a>
-            </div>
-            <a class="btn primary" href="https://xdkurbie.github.io/tinkerlars/">Åpne appen <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn ghost" href="https://github.com/xdkurbie/tinkerlars">GitHub <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </div>
-    </article>
-
-        <div class="more-projects" id="flere">
-<div class="section-head">
-        <p class="section-index">Node 05+</p>
-        <h2 id="flere-tittel">Flere prosjekter</h2>
-        <p>Nye offentlige repoer som ikke står her, legges til nederst når GitHub svarer.</p>
-      </div>
-      <div class="filters" role="group" aria-label="Filtrer prosjekter">
-        <button type="button" class="filter" data-filter="all" aria-pressed="true">Alle</button>
-        <button type="button" class="filter" data-filter="verktoy" aria-pressed="false">Verktøy</button>
-        <button type="button" class="filter" data-filter="web" aria-pressed="false">Web</button>
-        <button type="button" class="filter" data-filter="spill" aria-pressed="false">Spill</button>
-        <button type="button" class="filter" data-filter="skole" aria-pressed="false">Skole</button>
-      </div>
-      <div class="cards" id="more-grid">
-        <article class="card" id="dune-overlay" data-repo="dune-overlay" data-version="v0.1.0" data-category="verktoy">
-          <p class="meta"><span class="version">v0.1.0</span> · <time class="repo-time" datetime="2026-10-12">12. oktober 2026</time></p>
-          <h3><span class="title-real">Dune Overlay</span><span class="title-ghost" aria-hidden="true" data-text="Dune Overlay">Dune Overlay</span></h3>
-          <p>Gjennomsiktig kartoverlegg for Dune: Awakening, laget med Electron. Egne markører, hurtigtaster og valgfri OCR av koordinater på skjermen. Ingen kartgrafikk følger med. Du legger inn et bilde du selv har rett til.</p>
-          <p class="note">Virker over vindu og borderless, ikke eksklusiv fullskjerm. OCR avhenger av at spillet viser koordinater. v0.1.0 er en portabel Windows-.exe.</p>
-          <ul class="tags"><li>Electron</li><li>JavaScript</li></ul>
-          <div class="actions">
-            <div class="downloads" data-downloads>
-              <a class="btn primary" href="https://github.com/xdkurbie/dune-overlay/releases/download/v0.1.0/DuneOverlay-0.1.0-portable.exe">Windows .exe <span class="size">72,9 MB</span><span class="arrow" aria-hidden="true">→</span></a>
-              <a class="btn ghost" data-release-page href="https://github.com/xdkurbie/dune-overlay/releases/tag/v0.1.0">Alle filer <span class="arrow" aria-hidden="true">→</span></a>
-            </div>
-            <a class="btn ghost" href="https://github.com/xdkurbie/dune-overlay">GitHub <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="card" id="gaming-companion" data-repo="gaming-companion" data-version="v1.0.0" data-category="verktoy">
-          <p class="meta"><span class="version">v1.0.0</span> · <time class="repo-time" datetime="2026-10-12">12. oktober 2026</time></p>
-          <h3><span class="title-real">Gaming Companion</span><span class="title-ghost" aria-hidden="true" data-text="Gaming Companion">Gaming Companion</span></h3>
-          <p>AI-spillassistent for Windows som leser skjermen, kan sende tastatur og mus, og har ferdigheter for Elden Ring, Dune: Awakening og Rocket League. Kan bruke en OpenAI-kompatibel modell og MCP-tillegg. Dry-run er på som standard. Nødstopp er F12.</p>
-          <p class="note">Ferdighetene er enhetstestet, men ikke verifisert mot de ekte spillene. Tastene er forslag. Automatisk input i nettspill kan bryte vilkårene og utløse anti-cheat. README-en sier at det er for moro, læring og offline spill.</p>
-          <ul class="tags"><li>Python</li><li>Windows</li></ul>
-          <div class="actions">
-            <div class="downloads" data-downloads>
-              <a class="btn primary" href="https://github.com/xdkurbie/gaming-companion/releases/download/v1.0.0/GamingCompanion.exe">Windows .exe <span class="size">32,4 MB</span><span class="arrow" aria-hidden="true">→</span></a>
-              <a class="btn ghost" data-release-page href="https://github.com/xdkurbie/gaming-companion/releases/tag/v1.0.0">Alle filer <span class="arrow" aria-hidden="true">→</span></a>
-            </div>
-            <a class="btn ghost" href="https://github.com/xdkurbie/gaming-companion">GitHub <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="card" id="norsk-stream-hub" data-repo="norsk-stream-hub" data-category="web">
-          <p class="meta"><time class="repo-time" datetime="2026-05-08">8. mai 2026</time></p>
-          <h3><span class="title-real">Norsk Stream Hub</span><span class="title-ghost" aria-hidden="true" data-text="Norsk Stream Hub">Norsk Stream Hub</span></h3>
-          <p>Stremio-tillegg (NORGE-HUB) som slår opp norske strømmelenker for film og serier: NRK, TV 2 Play, Max, Strim, Viaplay, Prime Video og SkyShowtime, via JustWatch. Kjører på Vercel.</p>
-          <p class="note">Roten på Vercel svarer 404. Manifestet, som Stremio bruker, svarer.</p>
-          <ul class="tags"><li>JavaScript</li><li>Stremio</li></ul>
-          <div class="actions">
-            <a class="btn primary" href="https://norsk-stream-hub.vercel.app/manifest.json">Stremio-manifest <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn ghost" href="https://github.com/xdkurbie/norsk-stream-hub">GitHub <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="card" id="bookmarked" data-repo="bookmarked" data-category="skole">
-          <p class="meta"><time class="repo-time" datetime="2026-09-23">23. september 2026</time></p>
-          <h3><span class="title-real">Bookmarked</span><span class="title-ghost" aria-hidden="true" data-text="Bookmarked">Bookmarked</span></h3>
-          <p>Samling med Vg3-ressurser: bokmerkesiden «Lars sine bokmerker», nettverksdokumentasjon, topologi-SVG-er og en bruksanvisning for Windows Server 2025. Repoet har ingen README.</p>
-          <ul class="tags"><li>HTML</li></ul>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/xdkurbie/bookmarked">GitHub <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="card" id="snake-game" data-repo="snake-game" data-category="spill">
-          <p class="meta"><time class="repo-time" datetime="2026-01-16">16. januar 2026</time></p>
-          <h3><span class="title-real">Snake Game</span><span class="title-ghost" aria-hidden="true" data-text="Snake Game">Snake Game</span></h3>
-          <p>Klassisk Snake med HTML5 Canvas og toppliste i Firebase. Kan spilles her. README-en peker også på en egen Firebase-host.</p>
-          <ul class="tags"><li>HTML</li><li>JavaScript</li><li>Firebase</li></ul>
-          <div class="actions">
-            <a class="btn primary" href="/snake-game/">Spill <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn ghost" href="https://github.com/xdkurbie/snake-game">GitHub <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="card" id="flappy-student" data-category="spill">
-          <h3><span class="title-real">Flappy Student</span><span class="title-ghost" aria-hidden="true" data-text="Flappy Student">Flappy Student</span></h3>
-          <p>Reaksjonsspill i Flappy-stil, laget som skoleprosjekt. Det ligger bare på denne siden, ikke som et eget GitHub-repo.</p>
-          <ul class="tags"><li>HTML</li><li>JavaScript</li><li>Canvas</li></ul>
-          <div class="actions">
-            <a class="btn primary" href="/flappy-student/">Spill <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="card" id="cs2-config-manager" data-repo="cs2-config-manager" data-category="web">
-          <p class="meta"><time class="repo-time" datetime="2026-01-12">12. januar 2026</time></p>
-          <h3><span class="title-real">CS2 Config Manager</span><span class="title-ghost" aria-hidden="true" data-text="CS2 Config Manager">CS2 Config Manager</span></h3>
-          <p>Nettapp for CS2-konfigurasjoner: video, lyd, gameplay, sikte, viewmodel, nettverk, HUD og radar, import og eksport av .cfg, proff-presets og en case-åpner. React, TypeScript og Vite. Ingen ferdig utgivelse. Kjøres lokalt med npm.</p>
-          <ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li></ul>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/xdkurbie/cs2-config-manager">GitHub <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="card" id="cs2-config-webapp" data-repo="cs2-config-manager-webapp-" data-category="web">
-          <p class="meta"><time class="repo-time" datetime="2026-01-10">10. januar 2026</time></p>
-          <h3><span class="title-real">CS2 Settings Manager</span><span class="title-ghost" aria-hidden="true" data-text="CS2 Settings Manager">CS2 Settings Manager</span></h3>
-          <p>Én HTML-fil som leser CS2-.cfg-filer, med React og Tailwind fra CDN. README-en beskriver den som en rask skisse og peker på zip-filen som selve prosjektet.</p>
-          <ul class="tags"><li>HTML</li><li>React</li></ul>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/xdkurbie/cs2-config-manager-webapp-">GitHub <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="card" id="imgui-csco-chair" data-repo="imgui-csco-chair" data-category="annet">
-          <p class="meta"><time class="repo-time" datetime="2025-06-14">14. juni 2025</time></p>
-          <h3><span class="title-real">imgui-csco-chair</span><span class="title-ghost" aria-hidden="true" data-text="imgui-csco-chair">imgui-csco-chair</span></h3>
-          <p>Repoet inneholder ingen kildekode. README-en er bare linjen «very comfy chair for csco».</p>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/xdkurbie/imgui-csco-chair">GitHub <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="card" id="denne-siden" data-repo="xdkurbie.github.io" data-category="web">
-          <p class="meta"><time class="repo-time" datetime="2026-10-20">20. oktober 2026</time></p>
-          <h3><span class="title-real">Denne nettsiden</span><span class="title-ghost" aria-hidden="true" data-text="Denne nettsiden">Denne nettsiden</span></h3>
-          <p>Porteføljen du ser på. Statisk HTML, CSS og JavaScript, publisert med GitHub Pages.</p>
-          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/xdkurbie/xdkurbie.github.io">GitHub <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </article>
-      </div>
-      <p class="empty" id="filter-empty" hidden>Ingen prosjekter i denne kategorien.</p>
-        </div>
+      <div class="skills">
+        <div class="skill"><h3><span class="ico" aria-hidden="true">&lt;/&gt;</span>Programmering</h3><ul class="tags"><li>Rust</li><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>HTML og CSS</li></ul></div>
+        <div class="skill"><h3><span class="ico" aria-hidden="true">▣</span>Verktøy</h3><ul class="tags"><li>Tauri</li><li>KiCad</li><li>Git</li></ul></div>
+        <div class="skill"><h3><span class="ico" aria-hidden="true">⇄</span>Nettverk</h3><ul class="tags"><li>UniFi</li><li>RouterOS</li><li>VLAN</li></ul></div>
+        <div class="skill"><h3><span class="ico" aria-hidden="true">★</span>Interesser</h3><ul class="tags"><li>Programmering i Rust</li><li>Nettverk, UniFi og VLAN</li><li>Elektronikk og KiCad</li><li>CS2 og gaming</li></ul></div>
       </div>
     </div>
   </section>
 
-  <section class="chapter" id="om-meg" data-chapter="3" data-side="start" aria-labelledby="om-tittel">
-    <div class="chapter-pin">
-      <div class="glass-panel panel-start">
-        <div class="stagger">
-          <p class="kicker">04 · Logo</p>
-          <div class="section-head">
-        <h2 id="om-tittel">Om meg</h2>
+  <section id="om-meg" aria-labelledby="om-tittel">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">03 · Om meg</p>
+          <h2 id="om-tittel">Om meg</h2>
+        </div>
       </div>
-          <img class="portrait" src="/img/avatar.webp" width="96" height="96" alt="Profilbilde av Lars (xdkurbie)" loading="lazy" decoding="async">
-          <p>Jeg er elev på Vg3 Datateknologi i Østfold. På skolen og på fritiden jobber jeg med programmering, nettverk og elektronikk.</p>
-          <p>Jeg lærer mest ved å bygge ting og prøve meg fram. Det blir skrivebordsprogrammer, nettverksskisser og små verktøy til spill.</p>
+      <div class="about">
+        <div class="panel">
+          <div class="about-me">
+            <img src="/img/avatar.webp" width="192" height="192" alt="Profilbilde av Lars (xdkurbie)" loading="lazy" decoding="async">
+            <div>
+              <p>Jeg er elev på Vg3 Datateknologi i Østfold. På skolen og på fritiden jobber jeg med programmering, nettverk og elektronikk.</p>
+              <p>Jeg lærer mest ved å bygge ting og prøve meg fram. Det blir skrivebordsprogrammer, nettverksskisser og små verktøy til spill.</p>
+            </div>
+          </div>
           <ol class="trace">
-            <li><span>1</span> <code>vg1.datateknologi</code> <em>start</em></li>
-            <li><span>2</span> <code>vg2.datateknologi</code> <em>videre</em></li>
-            <li><span>3</span> <code>vg3.datateknologi.ostfold</code> <em>nå · VGMALA</em></li>
+            <li><b>1</b> <code>vg1.datateknologi</code> <em>start</em></li>
+            <li><b>2</b> <code>vg2.datateknologi</code> <em>videre</em></li>
+            <li class="now"><b>3</b> <code>vg3.datateknologi.ostfold</code> <em>nå · VGMALA</em></li>
           </ol>
-          <span id="skog" class="sr-only">Om meg</span>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapter" id="na" data-chapter="4" data-side="end" aria-labelledby="na-tittel">
-    <div class="chapter-pin">
-      <div class="glass-panel panel-end">
-        <div class="stagger">
-          <p class="kicker">05 · Portal</p>
-          <h2 class="chapter-title" id="na-tittel">Nå</h2>
-          <p class="lede">Jeg lærer mest ved å bygge ting og prøve meg fram. Dette er det som er i gang nå.</p>
-          <p class="now-status"><code>vg3.datateknologi.ostfold · nå · VGMALA</code></p>
+        <div class="panel" id="na">
+          <h2 id="na-tittel" style="font-size:28px">Nå</h2>
+          <p>Dette er det som er i gang nå.</p>
           <ul class="now-list">
-          <li><a href="#cs2-settings"><span class="meta">v1.1.0</span><strong>CS2 Settings</strong><span>Windows og Mac Intel. Gjenskaper CS2-innstillingene, med presets og eksport.</span></a></li>
-          <li><a href="#topologi-studio"><span class="meta">v0.1.5</span><strong>Topologi Studio</strong><span>0.1.5 for macOS og Windows, med nye maler og redigerbare matriser.</span></a></li>
-          <li><a href="#cs2-clips"><span class="meta">v0.2.0</span><strong>CS2 Clips</strong><span>Finner høydepunkter i Counter-Strike 2-demoer og kjører lokalt.</span></a></li>
-          <li><a href="#tinkerlars"><span class="meta">v0.1.0</span><strong>TinkerLARS</strong><span>Nettleserapp for 3D-design, enkle kretser og kodeblokker.</span></a></li>
-          </ul>
-          <ul class="now-links">
-          <li><a href="#dune-overlay">Dune Overlay</a></li>
-          <li><a href="#gaming-companion">Gaming Companion</a></li>
-          <li><a href="#norsk-stream-hub">Norsk Stream Hub</a></li>
-          <li><a href="#bookmarked">Bookmarked</a></li>
-          <li><a href="#snake-game">Snake</a></li>
-          <li><a href="#flappy-student">Flappy Student</a></li>
-          <li><a href="#cs2-config-manager">CS2 Config Manager</a></li>
-          <li><a href="#cs2-config-webapp">CS2 Settings Manager</a></li>
-          <li><a href="#imgui-csco-chair">imgui-csco-chair</a></li>
-          <li><a href="#denne-siden">Denne nettsiden</a></li>
-          <li><a href="#om-meg">Om meg</a></li>
+            <li><a href="#cs2-settings"><span class="v">v1.1.0</span><strong>CS2 Settings</strong><span class="d">Windows og Mac Intel. Gjenskaper CS2-innstillingene, med presets og eksport.</span></a></li>
+            <li><a href="#topologi-studio"><span class="v">v0.1.5</span><strong>Topologi Studio</strong><span class="d">0.1.5 for macOS og Windows, med nye maler og redigerbare matriser.</span></a></li>
+            <li><a href="#cs2-clips"><span class="v">v0.2.0</span><strong>CS2 Clips</strong><span class="d">Finner høydepunkter i Counter-Strike 2-demoer og kjører lokalt.</span></a></li>
+            <li><a href="#tinkerlars"><span class="v">v0.1.0</span><strong>TinkerLARS</strong><span class="d">Nettleserapp for 3D-design, enkle kretser og kodeblokker.</span></a></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="chapter chapter-contact" id="kontakt" data-chapter="5" data-side="start" aria-labelledby="kontakt-tittel">
-    <div class="chapter-pin">
-      <div class="glass-panel panel-start">
-        <div class="stagger">
-          <p class="kicker">06 · Kontakt</p>
-          <div class="section-head">
-            <h2 id="kontakt-tittel">Kontakt</h2>
-          </div>
-          <p class="intro">Lurer du på noe om prosjektene? Send en e-post. På Steam heter jeg rasu420.</p>
-      <p class="portal-mark">SI HEI</p>
-      <a class="giant" href="mailto:xkurbie@gmail.com">xkurbie@gmail.com</a>
-      <a class="ping" href="mailto:xkurbie@gmail.com"><span aria-hidden="true">&gt; </span>ping xkurbie@gmail.com</a>
-      <div class="actions">
-        <a class="btn" href="https://github.com/xdkurbie" rel="me">GitHub <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn" href="https://steamcommunity.com/id/rasu420" rel="me">Steam <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-          <p class="thanks-line">Takk for turen.</p>
+  <section class="contact" id="kontakt" aria-labelledby="kontakt-tittel">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <p class="kicker">04 · Kontakt</p>
+          <h2 id="kontakt-tittel">Si hei</h2>
+          <p>Lurer du på noe om prosjektene? Send en e-post. På Steam heter jeg rasu420.</p>
+          <a class="mail" href="mailto:xkurbie@gmail.com">xkurbie@gmail.com</a>
         </div>
-        <footer class="footer">
-  <div class="wrap">
-    <p>© <span id="year">2026</span> Lars (xdkurbie)</p>
-    <p>Bygget fra bunnen av, ingen maler.</p>
-    <p>Sist oppdatert <time id="updated" datetime="2026-10-20">20. oktober 2026</time></p>
-    <p>Commit <a id="commit" href="https://github.com/xdkurbie/xdkurbie.github.io/commits/main">main</a></p>
-    <p><a href="mailto:xkurbie@gmail.com">xkurbie@gmail.com</a> · <a href="https://github.com/xdkurbie">GitHub</a></p>
-    <button type="button" class="hud-btn" id="sound-toggle" aria-pressed="false">
-      <span class="when-sound-off">Lyd av</span>
-      <span class="when-sound-on">Lyd på</span>
-    </button>
-    <p id="live-status" class="sr-only" aria-live="polite"></p>
-  </div>
-</footer>
+        <div class="contact-links">
+          <a href="https://github.com/xdkurbie" rel="me"><span>GitHub<small>github.com/xdkurbie</small></span><span aria-hidden="true">→</span></a>
+          <a href="https://steamcommunity.com/id/rasu420" rel="me"><span>Steam<small>rasu420</small></span><span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer">
+<footer>
   <div class="wrap">
-    <p>© <span id="year">2026</span> Lars (xdkurbie)</p>
-    <p>Bygget fra bunnen av, ingen maler.</p>
-    <p>Sist oppdatert <time id="updated" datetime="2026-10-20">20. oktober 2026</time></p>
-    <p>Commit <a id="commit" href="https://github.com/xdkurbie/xdkurbie.github.io/commits/main">main</a></p>
-    <p><a href="mailto:xkurbie@gmail.com">xkurbie@gmail.com</a> · <a href="https://github.com/xdkurbie">GitHub</a></p>
-    <button type="button" class="hud-btn" id="sound-toggle" aria-pressed="false">
-      <span class="when-sound-off">Lyd av</span>
-      <span class="when-sound-on">Lyd på</span>
-    </button>
-    <p id="live-status" class="sr-only" aria-live="polite"></p>
+    <p>© 2026 Lars (xdkurbie) · Bygget fra bunnen av, ingen maler.</p>
+    <p><a href="mailto:xkurbie@gmail.com">E-post</a> · <a href="https://github.com/xdkurbie">GitHub</a> · <a href="#topp">Til toppen ↑</a></p>
   </div>
 </footer>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'), menu=document.getElementById('hovedmeny');
+  btn.addEventListener('click',function(){var o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Lukk meny':'Åpne meny');});
+  menu.addEventListener('click',function(e){if(e.target.closest('a')){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+  var filters=[].slice.call(document.querySelectorAll('.filter'));
+  filters.forEach(function(f){f.addEventListener('click',function(){
+    filters.forEach(function(x){x.setAttribute('aria-pressed',x===f);});
+    var k=f.dataset.filter,n=0;
+    document.querySelectorAll('#more-grid .card').forEach(function(c){var show=k==='all'||c.dataset.category===k;c.hidden=!show;if(show)n++;});
+    document.getElementById('filter-empty').hidden=n>0;
+  });});
+  var links=[].slice.call(document.querySelectorAll('.menu a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}});},{rootMargin:'-40% 0px -55% 0px'});
+    ['prosjekter','ferdigheter','om-meg','kontakt'].forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s);});
+  }
+})();
+</script>
 </body>
 </html>

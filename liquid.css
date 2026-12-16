@@ -1,0 +1,130 @@
+/* Liquid Glass-forslag (Apple-inspirert). Bygger på improved.css. */
+:root{
+  --glass-bg: linear-gradient(160deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.055) 45%, rgba(255,255,255,.085) 100%);
+  --glass-border: rgba(255,255,255,.20);
+  --glass-hi: rgba(255,255,255,.55);
+  --glass-shadow: 0 18px 50px rgba(0,0,0,.38), 0 2px 6px rgba(0,0,0,.25);
+  --glass-inner: inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 rgba(255,255,255,.10), inset 1px 0 0 rgba(255,255,255,.10), inset -1px 0 0 rgba(255,255,255,.06), inset 0 0 28px rgba(255,255,255,.035);
+  --blur: blur(22px) saturate(180%) brightness(1.05);
+}
+body{background:#05070a}
+.lg-defs{position:absolute}
+
+/* Rolig, fargerik bakgrunn som glasset kan bryte */
+.lg-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%, #0b1216 0%, #05070a 70%)}
+.lg-img{position:absolute;inset:-4%;background:url("/assets/demos-v2/1-chrome-node.poster.webp") center/cover no-repeat;opacity:.28;filter:saturate(1.3) blur(2px)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;will-change:transform}
+.b1{width:62vw;height:62vw;left:-14vw;top:-18vw;background:radial-gradient(circle at 35% 35%, #d2ff00 0%, rgba(140,190,0,.55) 40%, transparent 70%)}
+.b2{width:54vw;height:54vw;right:-12vw;top:8vh;background:radial-gradient(circle at 50% 50%, #23d5ff 0%, rgba(0,120,200,.55) 42%, transparent 72%)}
+.b3{width:50vw;height:50vw;left:18vw;top:70vh;background:radial-gradient(circle at 50% 50%, #9b5cff 0%, rgba(90,40,190,.5) 45%, transparent 72%)}
+.b4{width:44vw;height:44vw;right:6vw;top:140vh;background:radial-gradient(circle at 50% 50%, #ff5fa2 0%, rgba(200,40,110,.45) 45%, transparent 72%);opacity:.55}
+.b5{width:48vw;height:48vw;left:-8vw;top:190vh;background:radial-gradient(circle at 50% 50%, #27e0a8 0%, rgba(10,140,110,.45) 45%, transparent 72%);opacity:.6}
+.lg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%)}
+@media (prefers-reduced-motion: no-preference){
+  .b1{animation:drift1 38s ease-in-out infinite alternate}
+  .b2{animation:drift2 46s ease-in-out infinite alternate}
+  .b3{animation:drift3 52s ease-in-out infinite alternate}
+  .b4{animation:drift1 60s ease-in-out infinite alternate-reverse}
+  .b5{animation:drift2 56s ease-in-out infinite alternate-reverse}
+}
+@keyframes drift1{to{transform:translate3d(8vw,6vh,0) scale(1.08)}}
+@keyframes drift2{to{transform:translate3d(-7vw,9vh,0) scale(1.05)}}
+@keyframes drift3{to{transform:translate3d(6vw,-8vh,0) scale(1.1)}}
+
+/* Hero: bakgrunnen ligger nå globalt */
+.hero{border-bottom:1px solid rgba(255,255,255,.08)}
+.hero-bg{display:none}
+section.alt{background:transparent;border-color:rgba(255,255,255,.08)}
+
+/* Header som glasskapsel */
+.top{background:transparent;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:10px 0 0}
+.top .wrap{height:58px;border-radius:999px;padding:0 10px 0 22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06));
+  -webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow),var(--glass-inner)}
+
+/* Felles glassmateriale */
+.project,.card,.skill,.panel,.contact-box,.chips a,.btn:not(.primary),.details,details.more,
+.filters button,.langs,.menu-btn,.status,.now-list a,.contact-links a,.trace b,.spec li{
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow),var(--glass-inner);
+}
+.project,.panel,.contact-box{border-radius:28px}
+.card,.skill{border-radius:22px}
+.project{overflow:hidden;position:relative}
+.media,.project.flip .media{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border-color:rgba(255,255,255,.12)}
+.spec li{box-shadow:var(--glass-inner);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03))}
+
+/* Lys "linse"-kant: tynn, lysere ring med myk overgang (refraksjons-inntrykk) */
+.project::before,.panel::before,.contact-box::before,.card::before,.skill::before,.top .wrap::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;
+  background:linear-gradient(135deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,.12) 28%,rgba(255,255,255,0) 50%,rgba(255,255,255,.10) 74%,rgba(255,255,255,.45) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+}
+.panel,.contact-box,.card,.skill,.top .wrap{position:relative}
+/* Glans øverst på glasset */
+.project::after,.panel::after,.contact-box::after,.card::after{
+  content:"";position:absolute;left:8%;right:8%;top:0;height:40%;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 100% at 50% 0%, rgba(255,255,255,.10), rgba(255,255,255,0) 70%);
+}
+.card,.panel{overflow:hidden}
+
+/* Knapper og chips som glass-piller */
+.btn{border-radius:999px}
+.btn:not(.primary){color:var(--text)}
+.btn:not(.primary):hover{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.10));border-color:rgba(255,255,255,.35)}
+.btn.primary{box-shadow:0 8px 24px rgba(210,255,0,.25), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 6px rgba(0,0,0,.12);background:linear-gradient(180deg,#e0ff4a,#c8f500)}
+.chips a{color:var(--text)}
+.chips a:hover{border-color:rgba(210,255,0,.6)}
+.filters button[aria-pressed="true"],.langs a[aria-current]{background:linear-gradient(180deg,#e0ff4a,#c8f500);color:#07090a;border-color:rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 18px rgba(210,255,0,.22)}
+.menu a:hover,.menu a[aria-current]{background:rgba(255,255,255,.12)}
+.status{color:#dfe6dd}
+
+/* Tekst: litt sterkere for kontrast over glass */
+.body p,.card p,.panel p{color:#e4e9e1}
+.card .note,.media .cap,.meta,.thumbs figcaption{color:#b9c3ba}
+.lead{color:#f3f6f0;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.hero h1,.sec-head h2,.body h3{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+details.more{box-shadow:var(--glass-inner)}
+
+footer{border-top:1px solid rgba(255,255,255,.10);background:rgba(5,7,10,.25);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+
+/* Refraksjon i kanten der nettleseren støtter SVG-filter i backdrop-filter (Chromium) */
+@supports (backdrop-filter: url(#lg-refract)) {
+  .top .wrap,.btn:not(.primary),.chips a,.filters button{
+    -webkit-backdrop-filter:blur(10px) saturate(180%) url(#lg-refract);
+    backdrop-filter:blur(10px) saturate(180%) url(#lg-refract);
+  }
+}
+
+/* Fallback uten backdrop-filter: tettere, nesten ugjennomsiktig panel */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .project,.card,.skill,.panel,.contact-box,.chips a,.btn:not(.primary),details.more,.filters button,.langs,.menu-btn,.status,.now-list a,.contact-links a,.top .wrap{background:rgba(14,18,22,.92)}
+}
+
+/* Mobil */
+@media (max-width:760px){
+  .top{padding:8px 0 0}
+  .top .wrap{padding:0 8px 0 18px;height:54px}
+  .menu{top:calc(100% + 6px);left:18px;right:18px;border-radius:22px;border:1px solid var(--glass-border);
+    background:linear-gradient(180deg,rgba(22,28,32,.82),rgba(12,16,18,.86));
+    -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+    box-shadow:var(--glass-shadow),var(--glass-inner)}
+  .blob{filter:blur(50px)}
+  .b1{width:110vw;height:110vw}
+  .b2{width:100vw;height:100vw}
+  .project,.panel,.contact-box{border-radius:24px}
+}
+
+/* Mobilmeny: tettere glass så teksten bak ikke forstyrrer */
+@media (max-width:760px){
+  .menu{background:linear-gradient(180deg,rgba(16,21,24,.93),rgba(8,11,13,.95))}
+}
+/* Sekundær tekst litt lysere for kontrast over farget glass */
+.meta,.media .cap,.thumbs figcaption,.card .note,.tags li,.trace li,footer,.contact-links small{color:#c6cfc6}
+.filters button:not([aria-pressed="true"]){color:#d3dbd2}
+.menu a{color:#d3dbd2}
