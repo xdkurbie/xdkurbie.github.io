@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-16T01:41:45Z",
+  "generated_at": "2026-12-16T16:26:34Z",
   "commit": {
-    "sha": "b04162c198e9462b80dd75bff18541756ee4c6f4",
-    "html_url": "https://github.com/xdkurbie/xdkurbie.github.io/commit/b04162c198e9462b80dd75bff18541756ee4c6f4"
+    "sha": "9fa2c61b38d59377fb6855859c3d6981058f5917",
+    "html_url": "https://github.com/xdkurbie/xdkurbie.github.io/commit/9fa2c61b38d59377fb6855859c3d6981058f5917"
   },
   "repos": [
     {
@@ -14,7 +14,7 @@
       "html_url": "https://github.com/xdkurbie/xdkurbie.github.io",
       "homepage": "",
       "language": "HTML",
-      "pushed_at": "2026-12-14T23:46:33Z"
+      "pushed_at": "2026-12-16T12:57:01Z"
     },
     {
       "name": "topologi-studio",
@@ -182,117 +182,5 @@
       "pushed_at": "2020-01-31T01:24:04Z"
     }
   ],
-  "releases": {
-    "cs2-clips": {
-      "tag_name": "v0.2.0",
-      "html_url": "https://github.com/xdkurbie/cs2-clips/releases/tag/v0.2.0",
-      "assets": [
-        {
-          "name": "cs2clips-cli-macos-universal.tar.gz",
-          "browser_download_url": "https://github.com/xdkurbie/cs2-clips/releases/download/v0.2.0/cs2clips-cli-macos-universal.tar.gz",
-          "size": 9569043
-        },
-        {
-          "name": "CS2Clips-macos-universal.zip",
-          "browser_download_url": "https://github.com/xdkurbie/cs2-clips/releases/download/v0.2.0/CS2Clips-macos-universal.zip",
-          "size": 9680608
-        },
-        {
-          "name": "CS2Clips-windows-x64.exe",
-          "browser_download_url": "https://github.com/xdkurbie/cs2-clips/releases/download/v0.2.0/CS2Clips-windows-x64.exe",
-          "size": 10949120
-        },
-        {
-          "name": "CS2Clips-windows-x64.zip",
-          "browser_download_url": "https://github.com/xdkurbie/cs2-clips/releases/download/v0.2.0/CS2Clips-windows-x64.zip",
-          "size": 5094399
-        }
-      ]
-    },
-    "cs2-settings": {
-      "tag_name": "v1.1.0",
-      "html_url": "https://github.com/xdkurbie/cs2-settings/releases/tag/v1.1.0",
-      "assets": [
-        {
-          "name": "CS2Settings-macos-intel.dmg",
-          "browser_download_url": "https://github.com/xdkurbie/cs2-settings/releases/download/v1.1.0/CS2Settings-macos-intel.dmg",
-          "size": 3902939
-        },
-        {
-          "name": "CS2Settings-macos-intel.zip",
-          "browser_download_url": "https://github.com/xdkurbie/cs2-settings/releases/download/v1.1.0/CS2Settings-macos-intel.zip",
-          "size": 3494265
-        },
-        {
-          "name": "CS2Settings.exe",
-          "browser_download_url": "https://github.com/xdkurbie/cs2-settings/releases/download/v1.1.0/CS2Settings.exe",
-          "size": 6240256
-        }
-      ]
-    },
-    "dune-overlay": {
-      "tag_name": "v0.1.0",
-      "html_url": "https://github.com/xdkurbie/dune-overlay/releases/tag/v0.1.0",
-      "assets": [
-        {
-          "name": "DuneOverlay-0.1.0-portable.exe",
-          "browser_download_url": "https://github.com/xdkurbie/dune-overlay/releases/download/v0.1.0/DuneOverlay-0.1.0-portable.exe",
-          "size": 76430561
-        }
-      ]
-    },
-    "gaming-companion": {
-      "tag_name": "v1.0.0",
-      "html_url": "https://github.com/xdkurbie/gaming-companion/releases/tag/v1.0.0",
-      "assets": [
-        {
-          "name": "GamingCompanion.exe",
-          "browser_download_url": "https://github.com/xdkurbie/gaming-companion/releases/download/v1.0.0/GamingCompanion.exe",
-          "size": 33955393
-        }
-      ]
-    },
-    "tinkerlars": {
-      "tag_name": "v0.1.0",
-      "html_url": "https://github.com/xdkurbie/tinkerlars/releases/tag/v0.1.0",
-      "assets": [
-        {
-          "name": "tinkerlars-0.1.0-web.zip",
-          "browser_download_url": "https://github.com/xdkurbie/tinkerlars/releases/download/v0.1.0/tinkerlars-0.1.0-web.zip",
-          "size": 377283
-        }
-      ]
-    },
-    "topologi-studio": {
-      "tag_name": "v0.1.5",
-      "html_url": "https://github.com/xdkurbie/topologi-studio/releases/tag/v0.1.5",
-      "assets": [
-        {
-          "name": "Topologi.Studio_0.1.5_arm64-setup.exe",
-          "browser_download_url": "https://github.com/xdkurbie/topologi-studio/releases/download/v0.1.5/Topologi.Studio_0.1.5_arm64-setup.exe",
-          "size": 3667517
-        },
-        {
-          "name": "Topologi.Studio_0.1.5_arm64_en-US.msi",
-          "browser_download_url": "https://github.com/xdkurbie/topologi-studio/releases/download/v0.1.5/Topologi.Studio_0.1.5_arm64_en-US.msi",
-          "size": 4370432
-        },
-        {
-          "name": "Topologi.Studio_0.1.5_universal.dmg",
-          "browser_download_url": "https://github.com/xdkurbie/topologi-studio/releases/download/v0.1.5/Topologi.Studio_0.1.5_universal.dmg",
-          "size": 4726055
-        },
-        {
-          "name": "Topologi.Studio_0.1.5_x64-setup.exe",
-          "browser_download_url": "https://github.com/xdkurbie/topologi-studio/releases/download/v0.1.5/Topologi.Studio_0.1.5_x64-setup.exe",
-          "size": 3773655
-        },
-        {
-          "name": "Topologi.Studio_0.1.5_x64_en-US.msi",
-          "browser_download_url": "https://github.com/xdkurbie/topologi-studio/releases/download/v0.1.5/Topologi.Studio_0.1.5_x64_en-US.msi",
-          "size": 4423680
-        }
-      ]
-    }
-  }
+  "releases": {}
 }
