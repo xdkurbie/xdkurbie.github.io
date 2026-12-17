@@ -42,9 +42,6 @@ a{color:inherit}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero-bg{position:absolute;inset:0;z-index:0}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:35% 50%;opacity:.85}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,9,10,.55),rgba(7,9,10,.45) 45%,rgba(7,9,10,.7)),linear-gradient(180deg,rgba(7,9,10,.25),var(--bg) 97%)}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;min-height:min(760px,calc(100vh - 68px));padding-top:64px;padding-bottom:64px}
 .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin:0 0 14px}
 .hero h1{font-family:var(--head);font-weight:700;font-size:clamp(64px,9vw,120px);line-height:.95;margin:0 0 18px;letter-spacing:-.03em}
@@ -187,7 +184,6 @@ footer a{color:var(--muted)}
   .menu.open{display:flex}
   .menu a{font-size:15px;padding:12px 10px}
   .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:36px;padding-bottom:44px;gap:28px}
-  .hero-bg img{opacity:.35;object-position:30% 40%}
   .hero-card{justify-self:start;order:-1;width:auto;display:flex;align-items:center;gap:16px;text-align:left}
   .avatar-ring{width:92px;height:92px;margin:0 14px}
   .avatar-ring::after{display:none}

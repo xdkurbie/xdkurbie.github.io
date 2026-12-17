@@ -13,15 +13,16 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/img/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/demos-v2/1-chrome-node.poster.webp" as="image" type="image/webp">
+<link rel="preload" href="/img/smoke-portrait-poster.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="/improved.css">
 <link rel="stylesheet" href="/liquid.css">
 </head>
 <body id="topp">
 <div class="lg-bg" aria-hidden="true">
-  <div class="lg-img"></div>
-  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div>
-  <div class="lg-grid"></div>
+  <video class="lg-video" autoplay loop muted playsinline poster="/img/smoke-portrait-poster.webp" preload="auto">
+    <source src="/video/smoke-portrait.mp4" type="video/mp4">
+  </video>
+  <div class="lg-scrim"></div>
 </div>
 <svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
   <filter id="lg-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
@@ -51,9 +52,6 @@
 
 <main id="innhold">
   <section class="hero" id="hero" aria-labelledby="hero-tittel">
-    <div class="hero-bg" aria-hidden="true">
-      <img src="/assets/demos-v2/1-chrome-node.poster.webp" srcset="/assets/demos-v2/1-chrome-node.poster-640.webp 640w, /assets/demos-v2/1-chrome-node.poster.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
-    </div>
     <div class="wrap">
       <div class="hero-text">
         <p class="kicker">Vg3 Datateknologi · Østfold</p>
@@ -404,6 +402,11 @@
 
 <script>
 (function(){
+  var bg=document.querySelector('.lg-video');
+  if(bg && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    bg.removeAttribute('autoplay');
+    bg.pause();
+  }
   var btn=document.querySelector('.menu-btn'), menu=document.getElementById('hovedmeny');
   btn.addEventListener('click',function(){var o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Lukk meny':'Åpne meny');});
   menu.addEventListener('click',function(e){if(e.target.closest('a')){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}});

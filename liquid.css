@@ -1,6 +1,6 @@
 /* Liquid Glass-forslag (Apple-inspirert). Bygger på improved.css. */
 :root{
-  --glass-bg: linear-gradient(160deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.055) 45%, rgba(255,255,255,.085) 100%);
+  --glass-bg: linear-gradient(160deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.05) 45%, rgba(255,255,255,.08) 100%), rgba(6,8,10,.86);
   --glass-border: rgba(255,255,255,.20);
   --glass-hi: rgba(255,255,255,.55);
   --glass-shadow: 0 18px 50px rgba(0,0,0,.38), 0 2px 6px rgba(0,0,0,.25);
@@ -10,30 +10,36 @@
 body{background:#05070a}
 .lg-defs{position:absolute}
 
-/* Rolig, fargerik bakgrunn som glasset kan bryte */
-.lg-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%, #0b1216 0%, #05070a 70%)}
-.lg-img{position:absolute;inset:-4%;background:url("/assets/demos-v2/1-chrome-node.poster.webp") center/cover no-repeat;opacity:.28;filter:saturate(1.3) blur(2px)}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;will-change:transform}
-.b1{width:62vw;height:62vw;left:-14vw;top:-18vw;background:radial-gradient(circle at 35% 35%, #d2ff00 0%, rgba(140,190,0,.55) 40%, transparent 70%)}
-.b2{width:54vw;height:54vw;right:-12vw;top:8vh;background:radial-gradient(circle at 50% 50%, #23d5ff 0%, rgba(0,120,200,.55) 42%, transparent 72%)}
-.b3{width:50vw;height:50vw;left:18vw;top:70vh;background:radial-gradient(circle at 50% 50%, #9b5cff 0%, rgba(90,40,190,.5) 45%, transparent 72%)}
-.b4{width:44vw;height:44vw;right:6vw;top:140vh;background:radial-gradient(circle at 50% 50%, #ff5fa2 0%, rgba(200,40,110,.45) 45%, transparent 72%);opacity:.55}
-.b5{width:48vw;height:48vw;left:-8vw;top:190vh;background:radial-gradient(circle at 50% 50%, #27e0a8 0%, rgba(10,140,110,.45) 45%, transparent 72%);opacity:.6}
-.lg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%)}
-@media (prefers-reduced-motion: no-preference){
-  .b1{animation:drift1 38s ease-in-out infinite alternate}
-  .b2{animation:drift2 46s ease-in-out infinite alternate}
-  .b3{animation:drift3 52s ease-in-out infinite alternate}
-  .b4{animation:drift1 60s ease-in-out infinite alternate-reverse}
-  .b5{animation:drift2 56s ease-in-out infinite alternate-reverse}
+/* Full-bleed looping portrait. Poster paints first so the first frame is not a blank flash. */
+.lg-bg{
+  position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:#05070a url("/img/smoke-portrait-poster.webp") 72% center / cover no-repeat;
 }
-@keyframes drift1{to{transform:translate3d(8vw,6vh,0) scale(1.08)}}
-@keyframes drift2{to{transform:translate3d(-7vw,9vh,0) scale(1.05)}}
-@keyframes drift3{to{transform:translate3d(6vw,-8vh,0) scale(1.1)}}
+.lg-video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:72% center;
+  background:#05070a;
+}
+.lg-scrim{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(90deg, rgba(5,7,10,.86) 0%, rgba(5,7,10,.74) 26%, rgba(5,7,10,.58) 46%, rgba(5,7,10,.16) 70%, rgba(5,7,10,.28) 100%),
+    linear-gradient(180deg, rgba(5,7,10,.55) 0%, transparent 12%, transparent 76%, rgba(5,7,10,.5) 100%);
+}
+@media (max-width:760px){
+  .lg-bg{background-position:70% 22%}
+  .lg-video{object-position:70% 22%}
+  .lg-scrim{
+    background:
+      linear-gradient(180deg, rgba(5,7,10,.72) 0%, rgba(5,7,10,.58) 18%, rgba(5,7,10,.64) 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  .lg-video{display:none}
+}
 
 /* Hero: bakgrunnen ligger nå globalt */
 .hero{border-bottom:1px solid rgba(255,255,255,.08)}
-.hero-bg{display:none}
 section.alt{background:transparent;border-color:rgba(255,255,255,.08)}
 
 /* Header som glasskapsel */
@@ -87,11 +93,13 @@ section.alt{background:transparent;border-color:rgba(255,255,255,.08)}
 /* Tekst: litt sterkere for kontrast over glass */
 .body p,.card p,.panel p{color:#e4e9e1}
 .card .note,.media .cap,.meta,.thumbs figcaption{color:#b9c3ba}
-.lead{color:#f3f6f0;text-shadow:0 1px 12px rgba(0,0,0,.45)}
-.hero h1,.sec-head h2,.body h3{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.lead{color:#f3f6f0;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.kicker,.sec-head p,.roles{text-shadow:0 1px 12px rgba(0,0,0,.75)}
+.sec-head > p{color:#f4f6f1;text-shadow:0 1px 12px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.95)}
+.hero h1,.sec-head h2,.body h3{text-shadow:0 2px 22px rgba(0,0,0,.8),0 1px 2px rgba(0,0,0,.65)}
 details.more{box-shadow:var(--glass-inner)}
 
-footer{border-top:1px solid rgba(255,255,255,.10);background:rgba(5,7,10,.25);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+footer{border-top:1px solid rgba(255,255,255,.10);background:rgba(5,7,10,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 
 /* Refraksjon i kanten der nettleseren støtter SVG-filter i backdrop-filter (Chromium) */
 @supports (backdrop-filter: url(#lg-refract)) {
@@ -114,9 +122,6 @@ footer{border-top:1px solid rgba(255,255,255,.10);background:rgba(5,7,10,.25);-w
     background:linear-gradient(180deg,rgba(22,28,32,.82),rgba(12,16,18,.86));
     -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
     box-shadow:var(--glass-shadow),var(--glass-inner)}
-  .blob{filter:blur(50px)}
-  .b1{width:110vw;height:110vw}
-  .b2{width:100vw;height:100vw}
   .project,.panel,.contact-box{border-radius:24px}
 }
 
